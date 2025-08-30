@@ -54,7 +54,7 @@ public class HotelServicesBooking {
     @Test
     void bookingHotelServices() {
 
-        Configuration.browser = "chrome";
+      /*  Configuration.browser = "chrome";
         Configuration.pageLoadStrategy = "eager";
         Configuration.browserSize = "1920x1080";
         Configuration.holdBrowserOpen = true;
@@ -62,8 +62,8 @@ public class HotelServicesBooking {
         Selenide.open("https://fstravel.com/searchhotelservices");
         System.out.println("Страница открыта");
         AllPages allPages = new AllPages();
-
-
+*/
+        AllPages allPages = new AllPages();
         allPages.searchHotelServices();
 
 
