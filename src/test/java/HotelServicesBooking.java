@@ -1,6 +1,8 @@
 import com.codeborne.selenide.*;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
+import org.openqa.selenium.OutputType;
+import org.openqa.selenium.TakesScreenshot;
 import org.openqa.selenium.chrome.ChromeOptions;
 import pages.AllPages;
 import pages.TelegramBotSender;
@@ -9,6 +11,7 @@ import com.codeborne.selenide.Configuration;
 import com.codeborne.selenide.ElementsCollection;
 import com.codeborne.selenide.Selenide;
 import io.qameta.allure.*;
+import static com.codeborne.selenide.Selenide.sleep;
 
 
 import java.time.Duration;
@@ -17,6 +20,7 @@ import java.util.Random;
 import static com.codeborne.selenide.Selenide.*;
 
 import static com.codeborne.selenide.Selectors.byText;
+import static com.codeborne.selenide.WebDriverRunner.getWebDriver;
 
 
 public class HotelServicesBooking {
@@ -48,36 +52,48 @@ public class HotelServicesBooking {
     }
 
     @Test
-void bookingHotelServices() {
+    void bookingHotelServices() {
 
         Selenide.open("https://fstravel.com/searchhotelservices");
         System.out.println("Страница открыта");
 
+
         AllPages allPages = new AllPages();
         allPages.searchHotelServices();
+        System.out.println("Страна отправления/город прибытия выбраны");
 
-        $$("div.v-departure__body .v-departure__elem")
-                     .findBy(Condition.text("Анталья"))
-                     .shouldBe(Condition.visible)
-                     .click();
+        allPages.selectRandomDateFromCalendar();
 
-System.out.println("Страна отправления/город прибытия выбраны");
-
-        $$(".calendar__field")
-                .findBy(Condition.text("Дата"))
-                .$(".calendar__field-button")
-                .shouldBe(Condition.visible, Duration.ofSeconds(10)) .click();
-System.out.println("Календарь открыт");
-        $("[class=calendar-popup__arrow-right]").click();
-        $("[class=calendar-popup__arrow-right]").click();
-        $("[class=calendar-popup__arrow-right]").click();
-        ElementsCollection dates = $$("div.calendar-popup span.calendar-popup__text");
-        dates.get(new Random().nextInt(dates.size())).click();
-System.out.println("Даты выбраны");
-     System.out.println("Страна/город выбраны");
-
+        //Нажатие на Поиск
         $("button.v-search-button").click();
-        System.out.println("Поиск");
+        System.out.println("Поиск выполнен");
+
+
+        Selenide.sleep(3000);
+        allPages.closeBanner();
+        allPages.chooseRandomResultCard();
+        System.out.println("Случайная карточка из выдачи раскрыта");
+
+        allPages.selectFirstAvailableDateFromCardCalendar();
+        System.out.println("Первая доступаня дата из карточки календаря выбрана");
+
+
+        switchTo().window(1);
+
+        allPages.authInBag();
+        System.out.println("Авторизация в корзине выполнена");
+
+        allPages.addTorristInfo();
+        System.out.println("Данные по туристам заполнены");
+
+        allPages.booking();
+
+        allPages.telegramSend();
+    }
+
+    @Attachment(value = "{name}", type = "image/png")
+    public byte[] attachScreenshot(String name) {
+        return ((TakesScreenshot) getWebDriver()).getScreenshotAs(OutputType.BYTES);
 
     }
 }
