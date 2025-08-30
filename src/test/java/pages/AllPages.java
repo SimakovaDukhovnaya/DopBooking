@@ -2,6 +2,7 @@ package pages;
 import com.codeborne.selenide.*;
 import io.qameta.allure.Attachment;
 import io.qameta.allure.Step;
+import org.openqa.selenium.By;
 import org.openqa.selenium.OutputType;
 import org.openqa.selenium.TakesScreenshot;
 import com.codeborne.selenide.ElementsCollection;
@@ -10,6 +11,8 @@ import java.nio.file.Files;
 import java.time.Duration;
 import com.codeborne.selenide.Condition;
 
+import static com.codeborne.selenide.Condition.*;
+import static com.codeborne.selenide.Selenide.actions;
 import static com.codeborne.selenide.Selectors.byText;
 import static com.codeborne.selenide.Selenide.*;
 import static com.codeborne.selenide.WebDriverRunner.getWebDriver;
@@ -23,7 +26,7 @@ public class AllPages {
 
     //Общие
 
-    public void authInBag (){
+    public void authInBag() {
         $("div.v-btn-yellow").shouldHave(Condition.text("Войти или зарегистрироваться")).click();
         $("[type=email]").setValue("testfsJavaTest@yandex.ru"); // Вводим логин
         $("[type=password]").setValue("Abonent13!");
@@ -31,29 +34,122 @@ public class AllPages {
     }
 
 
-public void addTorristInfo (){
-    $("input[id=place][name=place]").shouldBe(Condition.visible).setValue("Автотесты улица");
-    sleep(1000);
-    $("#lastName").shouldBe(Condition.visible, Duration.ofSeconds(5)).setValue("АвтоИванов");
-    sleep(1000);
-    $("#firstName").shouldBe(Condition.visible, Duration.ofSeconds(5)).setValue("АвтоСергей");
-    sleep(1000);
-    $("#middleName").shouldBe(Condition.visible, Duration.ofSeconds(5)).setValue("АвтоИванович");
-    sleep(1000);
-    $("#lastName").shouldBe(Condition.visible, Duration.ofSeconds(5)).setValue("АвтоИванов");
-    $(byText("Номер документа")).parent().$("input").setValue("124416");
-    $(byText("Cерия документа")).parent().$("input").setValue("1234");
-}
+    public void addTorristInfo() {
+        $("input[id=place][name=place]").shouldBe(visible).setValue("Автотесты улица");
+        sleep(1000);
+        $("#lastName").shouldBe(visible, Duration.ofSeconds(5)).setValue("АвтоИванов");
+        sleep(1000);
+        $("#firstName").shouldBe(visible, Duration.ofSeconds(5)).setValue("АвтоСергей");
+        sleep(1000);
+        $("#middleName").shouldBe(visible, Duration.ofSeconds(5)).setValue("АвтоИванович");
+        sleep(1000);
+        $("#lastName").shouldBe(visible, Duration.ofSeconds(5)).setValue("АвтоИванов");
+        $(byText("Номер документа")).parent().$("input").setValue("124416");
+        $(byText("Cерия документа")).parent().$("input").setValue("1234");
+    }
 
 
-public void booking(){
-    $("div.theme-yellow-booking")
-            .shouldHave(Condition.visible, Duration.ofSeconds(10))
-            .click();
-}
+    public void booking() {
+        $("div.theme-yellow-booking")
+                .shouldHave(visible, Duration.ofSeconds(10))
+                .click();
+    }
 
 
-    // Экскурсии
+
+        public void closeBannerIfPresent () {
+            boolean anyBannerClosed = false;
+            long endTime = System.currentTimeMillis() + 10_000; // максимум 10 секунд
+
+            while (System.currentTimeMillis() < endTime) {
+                try {
+                    // 1️⃣ Закрываем баннер внутри iframe Flocktory
+                    SelenideElement flocktoryIframe = $("iframe.flocktory-widget__iframe");
+                    if (flocktoryIframe.exists()) {
+                        switchTo().frame(flocktoryIframe);
+                        SelenideElement closeBtn = $("button.close[title='Закрыть']");
+                        if (closeBtn.exists() && closeBtn.isDisplayed()) {
+                            closeBtn.click();
+                            anyBannerClosed = true;
+                            System.out.println("Flocktory баннер закрыт");
+                        }
+                        switchTo().defaultContent();
+                    }
+
+                    // 2️⃣ Закрываем Popmechanic баннер через JS (чтобы избежать перекрытия)
+                    SelenideElement popBanner = $("div.popmechanic-close");
+                    if (popBanner.exists() && popBanner.isDisplayed()) {
+                        executeJavaScript("arguments[0].click();", popBanner);
+                        anyBannerClosed = true;
+                        System.out.println("Popmechanic баннер закрыт через JS");
+                    }
+
+                    // Если ничего больше нет — выходим из цикла
+                    if (!flocktoryIframe.exists() && (!popBanner.exists() || !popBanner.isDisplayed())) {
+                        break;
+                    }
+
+                    Thread.sleep(500); // ждем чуть-чуть перед следующей проверкой
+
+                } catch (Exception e) {
+                    switchTo().defaultContent(); // на всякий случай
+                }
+            }
+
+            if (!anyBannerClosed) {
+                System.out.println("Баннеры не появились, продолжаем тест");
+            }
+        }
+
+
+        public void closeAllBanners() {
+        // Закрываем баннер внутри iframe Flocktory
+        try {
+            SelenideElement iframe = $("iframe.flocktory-widget__iframe");
+            if (iframe.exists()) {
+                switchTo().frame(iframe);
+                SelenideElement closeBtn = $("button.close[title='Закрыть']");
+                if (closeBtn.exists() && closeBtn.isDisplayed()) {
+                    closeBtn.click();
+                    System.out.println("Flocktory баннер закрыт");
+                }
+                switchTo().defaultContent();
+            }
+        } catch (Exception e) {
+            switchTo().defaultContent();
+            System.out.println("Flocktory баннер не найден");
+        }
+
+        // Закрываем Popmechanic баннер
+        try {
+            ElementsCollection popBanners = $$("div.popmechanic-close");
+            for (SelenideElement popBanner : popBanners) {
+                if (popBanner.isDisplayed()) {
+                    popBanner.shouldBe(visible, Duration.ofSeconds(3)).click();
+                    System.out.println("Popmechanic баннер закрыт");
+                }
+            }
+        } catch (Exception e) {
+            System.out.println("Popmechanic баннер не найден или не кликабелен");
+        }
+
+        // Если есть обычные баннеры, можно добавить сюда аналогично
+        try {
+            ElementsCollection otherBanners = $$("button.close, div.close");
+            for (SelenideElement banner : otherBanners) {
+                if (banner.isDisplayed()) {
+                    banner.click();
+                    System.out.println("Обычный баннер закрыт");
+                }
+            }
+        } catch (Exception e) {
+            System.out.println("Обычные баннеры не найдены");
+        }
+    }
+
+
+
+        // Экскурсии
 
     public void searchExcursions() {
         $("div[class=v-departure__pinput]").click();
@@ -72,7 +168,7 @@ public void booking(){
         $$("div.v-departure__main").get(1).click();
         $$("div.v-departure__body .v-departure__elem")
                 .findBy(Condition.text("Анталья"))
-                .shouldBe(Condition.visible)
+                .shouldBe(visible)
                 .click();
     }
 
@@ -80,7 +176,7 @@ public void booking(){
         $$(".calendar__field")
                 .findBy(Condition.text("Дата"))
                 .$(".calendar__field-button")
-                .shouldBe(Condition.visible, Duration.ofSeconds(10)).click();
+                .shouldBe(visible, Duration.ofSeconds(10)).click();
         System.out.println("Календарь открыт");
         $("[class=calendar-popup__arrow-right]").click();
         $("[class=calendar-popup__arrow-right]").click();
@@ -116,8 +212,8 @@ public void booking(){
 
     public void telegramSend(){
         String bookingText = $("h4.bookingPay__header-text")
-                .shouldBe(Condition.exist, Duration.ofSeconds(20))
-                .shouldBe(Condition.visible, Duration.ofSeconds(10))
+                .shouldBe(exist, Duration.ofSeconds(20))
+                .shouldBe(visible, Duration.ofSeconds(10))
                 .getText();
         String bookingNumber = bookingText.replaceAll("\\D+", "");
         System.out.println("Номер бронирования: " + bookingNumber);
@@ -142,6 +238,16 @@ public void booking(){
             e.printStackTrace();
         }
     } // ← вот тут закрываем метод telegramSend()
+
+    public void debugBanners() {
+        System.out.println("=== Проверяем наличие баннеров ===");
+        System.out.println("Iframe flocktory: " + $(By.cssSelector("iframe.flocktory-widget__iframe")).exists());
+        System.out.println("Popmechanic: " + $$("div.popmechanic-close").size());
+        System.out.println("Button.close: " + $$("button.close").size());
+        System.out.println("div.close: " + $$("div.close").size());
+    }
+
+
 
     @Attachment(value = "{name}", type = "image/png")
     public byte[] attachScreenshot(String name) {

@@ -25,7 +25,7 @@ import static com.codeborne.selenide.WebDriverRunner.getWebDriver;
 
 public class HotelServicesBooking {
 
-    @BeforeAll
+  /*  @BeforeAll
     public static void setup() {
         ChromeOptions options = new ChromeOptions();
 
@@ -49,30 +49,50 @@ public class HotelServicesBooking {
         Configuration.browserSize = "1920x1080";
 
         //   Configuration.headless = false;
-    }
+    } */
 
     @Test
     void bookingHotelServices() {
+
+        Configuration.browser = "chrome";
+        Configuration.pageLoadStrategy = "eager";
+        Configuration.browserSize = "1920x1080";
+        Configuration.holdBrowserOpen = true;
 
         Selenide.open("https://fstravel.com/searchhotelservices");
         System.out.println("Страница открыта");
 
 
         AllPages allPages = new AllPages();
+
+
+
+
         allPages.searchHotelServices();
+
+
+
+
+
+
         System.out.println("Страна отправления/город прибытия выбраны");
-Selenide.sleep(3000);
-allPages.closeBanner();
+
+
+
         allPages.selectRandomDateFromCalendar();
-/*
+
         //Нажатие на Поиск
         $("button.v-search-button").click();
         System.out.println("Поиск выполнен");
 
 
-        Selenide.sleep(3000);
+
         allPages.closeBanner();
+sleep(5000);
+
+
         allPages.chooseRandomResultCard();
+
         System.out.println("Случайная карточка из выдачи раскрыта");
 
         allPages.selectFirstAvailableDateFromCardCalendar();
@@ -88,13 +108,13 @@ allPages.closeBanner();
         System.out.println("Данные по туристам заполнены");
 
      //   allPages.booking();
-    }
-      /*  allPages.telegramSend();
-    }
 
+      //  allPages.telegramSend();
+
+/*
     @Attachment(value = "{name}", type = "image/png")
     public byte[] attachScreenshot(String name) {
-        return ((TakesScreenshot) getWebDriver()).getScreenshotAs(OutputType.BYTES); */
+        return ((TakesScreenshot) getWebDriver()).getScreenshotAs(OutputType.BYTES);  */
 
     }
 }
