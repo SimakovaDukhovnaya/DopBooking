@@ -3,7 +3,16 @@ import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 import org.openqa.selenium.chrome.ChromeOptions;
 import pages.AllPages;
-//import pages.TelegramBotSender;
+import pages.TelegramBotSender;
+import com.codeborne.selenide.Condition;
+import com.codeborne.selenide.Configuration;
+import com.codeborne.selenide.ElementsCollection;
+import com.codeborne.selenide.Selenide;
+import io.qameta.allure.*;
+
+
+import java.time.Duration;
+import java.util.Random;
 
 import static com.codeborne.selenide.Selenide.*;
 
@@ -47,7 +56,24 @@ void bookingHotelServices() {
         AllPages allPages = new AllPages();
         allPages.searchHotelServices();
 
+        $$("div.v-departure__body .v-departure__elem")
+                     .findBy(Condition.text("Анталья"))
+                     .shouldBe(Condition.visible)
+                     .click();
 
+System.out.println("Страна отправления/город прибытия выбраны");
+
+        $$(".calendar__field")
+                .findBy(Condition.text("Дата"))
+                .$(".calendar__field-button")
+                .shouldBe(Condition.visible, Duration.ofSeconds(10)) .click();
+System.out.println("Календарь открыт");
+        $("[class=calendar-popup__arrow-right]").click();
+        $("[class=calendar-popup__arrow-right]").click();
+        $("[class=calendar-popup__arrow-right]").click();
+        ElementsCollection dates = $$("div.calendar-popup span.calendar-popup__text");
+        dates.get(new Random().nextInt(dates.size())).click();
+System.out.println("Даты выбраны");
      System.out.println("Страна/город выбраны");
 
         $("button.v-search-button").click();
