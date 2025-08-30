@@ -25,7 +25,7 @@ import static com.codeborne.selenide.WebDriverRunner.getWebDriver;
 
 public class HotelServicesBooking {
 
-  /*  @BeforeAll
+  @BeforeAll
     public static void setup() {
         ChromeOptions options = new ChromeOptions();
 
@@ -49,7 +49,7 @@ public class HotelServicesBooking {
         Configuration.browserSize = "1920x1080";
 
         //   Configuration.headless = false;
-    } */
+    }
 
     @Test
     void bookingHotelServices() {
@@ -63,6 +63,7 @@ public class HotelServicesBooking {
         System.out.println("Страница открыта");
         AllPages allPages = new AllPages();
 */
+        Selenide.open("https://fstravel.com/searchhotelservices");
         AllPages allPages = new AllPages();
         allPages.searchHotelServices();
 
@@ -77,12 +78,13 @@ public class HotelServicesBooking {
         System.out.println("Поиск выполнен");
 
 
-        sleep(5000);
 
+
+//refresh();
+sleep(2000);
 refresh();
-sleep(5000);
+sleep(2000);
         allPages.chooseRandomResultCard();
-
         System.out.println("Случайная карточка из выдачи раскрыта");
 
         allPages.selectFirstAvailableDateFromCardCalendar();
