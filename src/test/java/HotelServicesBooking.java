@@ -62,6 +62,7 @@ public class HotelServicesBooking {
         allPages.searchHotelServices();
         System.out.println("Страна отправления/город прибытия выбраны");
 Selenide.sleep(3000);
+allPages.closeBanner();
         allPages.selectRandomDateFromCalendar();
 /*
         //Нажатие на Поиск
