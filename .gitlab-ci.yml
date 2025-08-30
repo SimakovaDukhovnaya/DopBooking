@@ -1,15 +1,23 @@
-image: openjdk:21-jdk
+image: selenium/standalone-chrome:latest
 
 stages:
   - test
 
 test-job:
   stage: test
-  before_script:
-    - apt-get update && apt-get install -y wget unzip xvfb libxi6 libgconf-2-4
-    - wget https://dl.google.com/linux/direct/google-chrome-stable_current_amd64.deb
-    - apt install -y ./google-chrome-stable_current_amd64.deb
-    - google-chrome --version
   script:
-    - ./gradlew clean test --tests "Excursions"
+    # Проверяем, что JDK установлена (если в контейнере нет JDK 21, её надо ставить)
+    - java -version
+    # Если JDK 21 уже в контейнере, указываем JAVA_HOME (пример)
+    - export JAVA_HOME=/usr/lib/jvm/java-21-openjdk-amd64
+    - export PATH=$JAVA_HOME/bin:$PATH
+
+    - ./gradlew clean test --tests "Exursions"
+
+  artifacts:
+    when: always
+    paths:
+      - build/reports/tests/test
+      - build/allure-results
+
 
