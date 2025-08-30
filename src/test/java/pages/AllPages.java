@@ -103,49 +103,41 @@ public class AllPages {
 
 
         public void closeAllBanners() {
-        // Закрываем баннер внутри iframe Flocktory
-        try {
-            SelenideElement iframe = $("iframe.flocktory-widget__iframe");
-            if (iframe.exists()) {
-                switchTo().frame(iframe);
-                SelenideElement closeBtn = $("button.close[title='Закрыть']");
-                if (closeBtn.exists() && closeBtn.isDisplayed()) {
-                    closeBtn.click();
-                    System.out.println("Flocktory баннер закрыт");
+            boolean anyBannerClosed = false;
+
+            // 1️⃣ Попытка закрыть Flocktory баннер внутри iframe
+            try {
+                SelenideElement iframe = $("iframe.flocktory-widget__iframe");
+                if (iframe.exists()) {
+                    switchTo().frame(iframe);
+                    SelenideElement closeBtn = $("button.close[title='Закрыть']");
+                    if (closeBtn.exists() && closeBtn.isDisplayed()) {
+                        executeJavaScript("arguments[0].click();", closeBtn); // JS-клик на случай перекрытия
+                        System.out.println("Flocktory баннер закрыт");
+                        anyBannerClosed = true;
+                    }
+                    switchTo().defaultContent();
                 }
+            } catch (Exception e) {
                 switchTo().defaultContent();
             }
-        } catch (Exception e) {
-            switchTo().defaultContent();
-            System.out.println("Flocktory баннер не найден");
-        }
 
-        // Закрываем Popmechanic баннер
-        try {
-            ElementsCollection popBanners = $$("div.popmechanic-close");
-            for (SelenideElement popBanner : popBanners) {
-                if (popBanner.isDisplayed()) {
-                    popBanner.shouldBe(visible, Duration.ofSeconds(3)).click();
-                    System.out.println("Popmechanic баннер закрыт");
+            // 2️⃣ Попытка закрыть Popmechanic баннер
+            try {
+                ElementsCollection popBanners = $$("div.popmechanic-close");
+                for (SelenideElement banner : popBanners) {
+                    if (banner.isDisplayed()) {
+                        executeJavaScript("arguments[0].click();", banner); // JS-клик для перекрытий
+                        System.out.println("Popmechanic баннер закрыт");
+                        anyBannerClosed = true;
+                    }
                 }
-            }
-        } catch (Exception e) {
-            System.out.println("Popmechanic баннер не найден или не кликабелен");
-        }
+            } catch (Exception ignored) { }
 
-        // Если есть обычные баннеры, можно добавить сюда аналогично
-        try {
-            ElementsCollection otherBanners = $$("button.close, div.close");
-            for (SelenideElement banner : otherBanners) {
-                if (banner.isDisplayed()) {
-                    banner.click();
-                    System.out.println("Обычный баннер закрыт");
-                }
+            if (!anyBannerClosed) {
+                System.out.println("Баннеры не появились, продолжаем тест");
             }
-        } catch (Exception e) {
-            System.out.println("Обычные баннеры не найдены");
         }
-    }
 
 
 
@@ -180,7 +172,7 @@ public class AllPages {
         System.out.println("Календарь открыт");
         $("[class=calendar-popup__arrow-right]").click();
         $("[class=calendar-popup__arrow-right]").click();
-        $("[class=calendar-popup__arrow-right]").click();
+       // $("[class=calendar-popup__arrow-right]").click();
         ElementsCollection dates = $$("div.calendar-popup span.calendar-popup__text");
         dates.get(new Random().nextInt(dates.size())).click();
     }

@@ -61,22 +61,13 @@ public class HotelServicesBooking {
 
         Selenide.open("https://fstravel.com/searchhotelservices");
         System.out.println("Страница открыта");
-
-
         AllPages allPages = new AllPages();
-
-
 
 
         allPages.searchHotelServices();
 
 
-
-
-
-
         System.out.println("Страна отправления/город прибытия выбраны");
-
 
 
         allPages.selectRandomDateFromCalendar();
@@ -86,11 +77,10 @@ public class HotelServicesBooking {
         System.out.println("Поиск выполнен");
 
 
+        sleep(5000);
 
-        allPages.closeBanner();
+refresh();
 sleep(5000);
-
-
         allPages.chooseRandomResultCard();
 
         System.out.println("Случайная карточка из выдачи раскрыта");
@@ -100,21 +90,22 @@ sleep(5000);
 
 
         switchTo().window(1);
-
+        sleep(2000);
+        allPages.closeBanner();
+        sleep(1000);
+        allPages.closeBanner();
         allPages.authInBag();
         System.out.println("Авторизация в корзине выполнена");
 
         allPages.addTorristInfo();
         System.out.println("Данные по туристам заполнены");
 
-     //   allPages.booking();
+        allPages.booking();
+        allPages.telegramSend();
+    }
 
-      //  allPages.telegramSend();
-
-/*
     @Attachment(value = "{name}", type = "image/png")
     public byte[] attachScreenshot(String name) {
-        return ((TakesScreenshot) getWebDriver()).getScreenshotAs(OutputType.BYTES);  */
-
+        return ((TakesScreenshot) getWebDriver()).getScreenshotAs(OutputType.BYTES);
     }
 }
