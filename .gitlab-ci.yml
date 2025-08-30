@@ -6,7 +6,8 @@ stages:
 test-job:
   stage: test
   script:
-    - ./gradlew clean test --tests "Excursions"
+    - ./gradlew clean test --tests "ExcursionsBooking"
+    - ./gradlew clean test --tests "HotelServicesBooking"
 
   artifacts:
     when: always

@@ -32,4 +32,20 @@ public class AllPages {
         $$("[data-v-7cc930c8].v-departure__elem").findBy(Condition.text("Турция")).click();
     }
 
+
+    // Услуги в отели
+
+    public void searchHotelServices(){
+
+        $$("div.v-departure__main").get(0).click();
+        $$("div.v-departure__body .v-departure__elem").findBy(Condition.text("Турция")).click();
+        sleep(3000);
+        $$("div.v-departure__main").get(1).click();
+
+
+    }
+
+
+
+
 }

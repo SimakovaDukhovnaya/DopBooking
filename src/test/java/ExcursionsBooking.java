@@ -1,28 +1,16 @@
 import com.codeborne.selenide.*;
-import com.codeborne.selenide.selector.ByText;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
-import org.openqa.selenium.By;
-import org.openqa.selenium.PageLoadStrategy;
-import org.openqa.selenium.WebDriver;
-import org.openqa.selenium.WebElement;
-import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.chrome.ChromeOptions;
-import org.openqa.selenium.support.ui.ExpectedConditions;
-import org.openqa.selenium.support.ui.WebDriverWait;
 import pages.AllPages;
 //import pages.TelegramBotSender;
 
 import static com.codeborne.selenide.Selenide.*;
 
-import java.time.Duration;
-
 import static com.codeborne.selenide.Selectors.byText;
-import static com.codeborne.selenide.Selenide.*;
-import static java.nio.channels.Selector.open;
 
 
-public class Excursions {
+public class ExcursionsBooking {
 
     @BeforeAll
     public static void setup() {
@@ -53,7 +41,7 @@ public class Excursions {
 
 
     @Test
-    void bookingExcursionsFull() {
+    void bookingExcursions() {
 
 /*
         // Для локального запуска с открытым браузером
