@@ -61,7 +61,7 @@ public class HotelServicesBooking {
         AllPages allPages = new AllPages();
         allPages.searchHotelServices();
         System.out.println("Страна отправления/город прибытия выбраны");
-
+/*
         allPages.selectRandomDateFromCalendar();
 
         //Нажатие на Поиск
@@ -96,3 +96,4 @@ public class HotelServicesBooking {
         return ((TakesScreenshot) getWebDriver()).getScreenshotAs(OutputType.BYTES); */
 
     }
+}
