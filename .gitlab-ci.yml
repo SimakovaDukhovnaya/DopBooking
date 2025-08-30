@@ -1,24 +1,15 @@
+image: selenium/standalone-chrome:latest
+
 stages:
   - test
 
-variables:
-  JAVA_HOME: "/usr/lib/jvm/java-21-openjdk"
-  PATH: "$JAVA_HOME/bin:$PATH"
-
 test-job:
   stage: test
-  tags:
-    - shell  # Убедись, что runner настроен с shell executor
   script:
-    - echo "Используем Java:"
-    - java -version
-    - echo "Используем Chrome:"
-    - google-chrome --version || echo "Chrome не найден"
-    - ./gradlew clean test --tests "hotelBooking"
+    - ./gradlew clean test --tests "Excursions"
+
   artifacts:
     when: always
     paths:
       - build/reports/tests/test
       - build/allure-results
-      - build/reports/tests/screenshots
-
