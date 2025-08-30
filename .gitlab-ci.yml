@@ -11,4 +11,4 @@ test-job:
     - export PATH=$JAVA_HOME/bin:$PATH
   script:
     - java -version
-    - ./gradlew clean test --tests "hotelBooking"
+    - ./gradlew clean test --tests "Excursions"
