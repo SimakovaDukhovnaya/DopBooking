@@ -1,25 +1,14 @@
-image: your-custom-image:latest
+image: selenium/standalone-chrome:115.0
 
 stages:
   - test
 
-variables:
-  JAVA_HOME: "/usr/lib/jvm/java-21-openjdk"  # в контейнере настраиваем Java 21
-
-before_script:
-  - java -version
-  - ./gradlew --version
-
 test-job:
   stage: test
+  before_script:
+    - apt-get update && apt-get install -y openjdk-21-jdk
+    - export JAVA_HOME=/usr/lib/jvm/java-21-openjdk
+    - export PATH=$JAVA_HOME/bin:$PATH
   script:
-    # Компиляция с использованием toolchain Java 21
-    - ./gradlew clean testClasses
-    # Запуск конкретного теста
-    - ./gradlew test --tests "hotelBooking"
-  artifacts:
-    when: always
-    paths:
-      - build/reports/tests/test
-      - build/allure-results
-      - build/reports/tests/screenshots
+    - java -version
+    - ./gradlew clean test --tests "hotelBooking"
