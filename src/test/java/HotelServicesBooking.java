@@ -61,9 +61,9 @@ public class HotelServicesBooking {
         AllPages allPages = new AllPages();
         allPages.searchHotelServices();
         System.out.println("Страна отправления/город прибытия выбраны");
-/*
+Selenide.sleep(3000);
         allPages.selectRandomDateFromCalendar();
-
+/*
         //Нажатие на Поиск
         $("button.v-search-button").click();
         System.out.println("Поиск выполнен");
