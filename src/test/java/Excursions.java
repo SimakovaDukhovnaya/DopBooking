@@ -10,6 +10,7 @@ import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.chrome.ChromeOptions;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
+import pages.AllPages;
 //import pages.TelegramBotSender;
 
 import static com.codeborne.selenide.Selenide.*;
@@ -75,12 +76,14 @@ public class Excursions {
 System.out.println("Страница открыта");
 
 //Выполнение поиска
-        $("div[class=v-departure__pinput]").click();
-        $$("[data-v-7cc930c8].v-departure__elem").findBy(Condition.text("Турция")).click();
+
+        AllPages allPages = new AllPages();
+        allPages.searchExcursions();
+
         System.out.println("поиск выполнен");
 
 
-        /*
+
         sleep(1000);
         $("[data-v-08a2bd6c].calendar__field-title").click();
         $("[class=calendar-popup__arrow-right]").click();
@@ -93,7 +96,7 @@ System.out.println("Страница открыта");
         $("[data-v-4fdad086].v-icon-minus_square").click();
         $("button.v-search-button").click();
         System.out.println("Поиск выполнен");
-
+/*
         //Закрытие всплывающего Попап
         if ($$("div.popmechanic-close").size() > 0) {
             $("div.popmechanic-close").click();
