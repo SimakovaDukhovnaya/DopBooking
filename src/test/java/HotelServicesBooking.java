@@ -86,7 +86,7 @@ public class HotelServicesBooking {
         allPages.addTorristInfo();
         System.out.println("Данные по туристам заполнены");
 
-        allPages.booking();
+     //   allPages.booking();
     }
       /*  allPages.telegramSend();
     }
