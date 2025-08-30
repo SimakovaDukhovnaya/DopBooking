@@ -83,7 +83,7 @@ public class HotelServicesBooking {
 //refresh();
 sleep(2000);
 refresh();
-sleep(2000);
+sleep(3000);
         allPages.chooseRandomResultCard();
         System.out.println("Случайная карточка из выдачи раскрыта");
 
