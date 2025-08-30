@@ -1,4 +1,4 @@
-image: selenium/standalone-chrome:115.0
+image: openjdk:21-jdk
 
 stages:
   - test
@@ -6,9 +6,10 @@ stages:
 test-job:
   stage: test
   before_script:
-    - apt-get update && apt-get install -y openjdk-21-jdk
-    - export JAVA_HOME=/usr/lib/jvm/java-21-openjdk
-    - export PATH=$JAVA_HOME/bin:$PATH
+    - apt-get update && apt-get install -y wget unzip xvfb libxi6 libgconf-2-4
+    - wget https://dl.google.com/linux/direct/google-chrome-stable_current_amd64.deb
+    - apt install -y ./google-chrome-stable_current_amd64.deb
+    - google-chrome --version
   script:
-    - java -version
     - ./gradlew clean test --tests "Excursions"
+
