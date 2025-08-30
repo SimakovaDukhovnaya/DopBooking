@@ -96,4 +96,3 @@ public class HotelServicesBooking {
         return ((TakesScreenshot) getWebDriver()).getScreenshotAs(OutputType.BYTES); */
 
     }
-}
