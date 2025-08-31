@@ -360,15 +360,23 @@ public class AllPages {
     }
 
     public void bookingCertificates() {
-        ElementsCollection buttons = $$("div.theme-yellow-booking");
 
-        for (SelenideElement btn : buttons) {
-            if (btn.is(Condition.visible) && btn.is(Condition.enabled)) {
-                btn.scrollIntoView("{behavior: 'smooth', block: 'center'}"); // Скролим в центр
-                btn.click();
-                break; // после клика выходим
-            }
-        }
+        // ищем все кнопки с нужным классом
+        SelenideElement button = $$("div.theme-yellow-booking")
+                .find(visible); // берём только видимую
+
+        // скроллим к кнопке на случай, если она не в области видимости
+        button.scrollIntoView("{behavior: 'instant', block: 'center', inline: 'center'}");
+
+        // проверяем, что кнопка активна
+        button.shouldBe(enabled);
+
+        // клик через JS — гарантирует срабатывание даже на div
+        executeJavaScript("arguments[0].click();", button);
+
+        // небольшая пауза для загрузки следующего шага (опционально)
+        sleep(500); // 0.5 сек
+
     }
 
 
