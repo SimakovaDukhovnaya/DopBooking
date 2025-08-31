@@ -56,96 +56,151 @@ public class AllPages {
     }
 
 
+    public void closeBannerIfPresent() {
+        boolean anyBannerClosed = false;
+        long endTime = System.currentTimeMillis() + 10_000; // максимум 10 секунд
 
-        public void closeBannerIfPresent () {
-            boolean anyBannerClosed = false;
-            long endTime = System.currentTimeMillis() + 10_000; // максимум 10 секунд
-
-            while (System.currentTimeMillis() < endTime) {
-                try {
-                    // 1️⃣ Закрываем баннер внутри iframe Flocktory
-                    SelenideElement flocktoryIframe = $("iframe.flocktory-widget__iframe");
-                    if (flocktoryIframe.exists()) {
-                        switchTo().frame(flocktoryIframe);
-                        SelenideElement closeBtn = $("button.close[title='Закрыть']");
-                        if (closeBtn.exists() && closeBtn.isDisplayed()) {
-                            closeBtn.click();
-                            anyBannerClosed = true;
-                            System.out.println("Flocktory баннер закрыт");
-                        }
-                        switchTo().defaultContent();
-                    }
-
-                    // 2️⃣ Закрываем Popmechanic баннер через JS (чтобы избежать перекрытия)
-                    SelenideElement popBanner = $("div.popmechanic-close");
-                    if (popBanner.exists() && popBanner.isDisplayed()) {
-                        executeJavaScript("arguments[0].click();", popBanner);
-                        anyBannerClosed = true;
-                        System.out.println("Popmechanic баннер закрыт через JS");
-                    }
-
-                    // Если ничего больше нет — выходим из цикла
-                    if (!flocktoryIframe.exists() && (!popBanner.exists() || !popBanner.isDisplayed())) {
-                        break;
-                    }
-
-                    Thread.sleep(500); // ждем чуть-чуть перед следующей проверкой
-
-                } catch (Exception e) {
-                    switchTo().defaultContent(); // на всякий случай
-                }
-            }
-
-            if (!anyBannerClosed) {
-                System.out.println("Баннеры не появились, продолжаем тест");
-            }
-        }
-
-
-        public void closeAllBanners() {
-            boolean anyBannerClosed = false;
-
-            // 1️⃣ Попытка закрыть Flocktory баннер внутри iframe
+        while (System.currentTimeMillis() < endTime) {
             try {
-                SelenideElement iframe = $("iframe.flocktory-widget__iframe");
-                if (iframe.exists()) {
-                    switchTo().frame(iframe);
+                // 1️⃣ Закрываем баннер внутри iframe Flocktory
+                SelenideElement flocktoryIframe = $("iframe.flocktory-widget__iframe");
+                if (flocktoryIframe.exists()) {
+                    switchTo().frame(flocktoryIframe);
                     SelenideElement closeBtn = $("button.close[title='Закрыть']");
                     if (closeBtn.exists() && closeBtn.isDisplayed()) {
-                        executeJavaScript("arguments[0].click();", closeBtn); // JS-клик на случай перекрытия
-                        System.out.println("Flocktory баннер закрыт");
+                        closeBtn.click();
                         anyBannerClosed = true;
+                        System.out.println("Flocktory баннер закрыт");
                     }
                     switchTo().defaultContent();
                 }
-            } catch (Exception e) {
-                switchTo().defaultContent();
-            }
 
-            // 2️⃣ Попытка закрыть Popmechanic баннер
-            try {
-                ElementsCollection popBanners = $$("div.popmechanic-close");
-                for (SelenideElement banner : popBanners) {
-                    if (banner.isDisplayed()) {
-                        executeJavaScript("arguments[0].click();", banner); // JS-клик для перекрытий
-                        System.out.println("Popmechanic баннер закрыт");
-                        anyBannerClosed = true;
-                    }
+                // 2️⃣ Закрываем Popmechanic баннер через JS (чтобы избежать перекрытия)
+                SelenideElement popBanner = $("div.popmechanic-close");
+                if (popBanner.exists() && popBanner.isDisplayed()) {
+                    executeJavaScript("arguments[0].click();", popBanner);
+                    anyBannerClosed = true;
+                    System.out.println("Popmechanic баннер закрыт через JS");
                 }
-            } catch (Exception ignored) { }
 
-            if (!anyBannerClosed) {
-                System.out.println("Баннеры не появились, продолжаем тест");
+                // Если ничего больше нет — выходим из цикла
+                if (!flocktoryIframe.exists() && (!popBanner.exists() || !popBanner.isDisplayed())) {
+                    break;
+                }
+
+                Thread.sleep(500); // ждем чуть-чуть перед следующей проверкой
+
+            } catch (Exception e) {
+                switchTo().defaultContent(); // на всякий случай
             }
         }
 
+        if (!anyBannerClosed) {
+            System.out.println("Баннеры не появились, продолжаем тест");
+        }
+    }
 
 
-        // Экскурсии
+    public void closeAllBanners() {
+        boolean anyBannerClosed = false;
 
-    public void searchExcursions() {
+        // 1️⃣ Попытка закрыть Flocktory баннер внутри iframe
+        try {
+            SelenideElement iframe = $("iframe.flocktory-widget__iframe");
+            if (iframe.exists()) {
+                switchTo().frame(iframe);
+                SelenideElement closeBtn = $("button.close[title='Закрыть']");
+                if (closeBtn.exists() && closeBtn.isDisplayed()) {
+                    executeJavaScript("arguments[0].click();", closeBtn); // JS-клик на случай перекрытия
+                    System.out.println("Flocktory баннер закрыт");
+                    anyBannerClosed = true;
+                }
+                switchTo().defaultContent();
+            }
+        } catch (Exception e) {
+            switchTo().defaultContent();
+        }
+
+        // 2️⃣ Попытка закрыть Popmechanic баннер
+        try {
+            ElementsCollection popBanners = $$("div.popmechanic-close");
+            for (SelenideElement banner : popBanners) {
+                if (banner.isDisplayed()) {
+                    executeJavaScript("arguments[0].click();", banner); // JS-клик для перекрытий
+                    System.out.println("Popmechanic баннер закрыт");
+                    anyBannerClosed = true;
+                }
+            }
+        } catch (Exception ignored) {
+        }
+
+        if (!anyBannerClosed) {
+            System.out.println("Баннеры не появились, продолжаем тест");
+        }
+    }
+
+
+    // Экскурсии
+
+   /* public void searchExcursions() {
         $("div[class=v-departure__pinput]").click();
         $$("[data-v-7cc930c8].v-departure__elem").findBy(Condition.text("Турция")).click();
+    } */
+
+
+    public void selectRandomDateFromCalendarExc() {
+        $$(".calendar__field")
+                .findBy(Condition.text("Дата экскурсии"))
+                .$(".calendar__field-button")
+                .shouldBe(visible, Duration.ofSeconds(10)).click();
+        System.out.println("Календарь открыт");
+        $("[class=calendar-popup__arrow-right]").click();
+        $("[class=calendar-popup__arrow-right]").click();
+        // $("[class=calendar-popup__arrow-right]").click();
+        ElementsCollection dates = $$("div.calendar-popup span.calendar-popup__text");
+        dates.get(new Random().nextInt(dates.size())).click();
+    }
+
+    public void searchExcursions() {
+        $("div[class=v-departure__pinput]").shouldBe(Condition.visible, Duration.ofSeconds(15)).click();
+        $$("[data-v-7cc930c8].v-departure__elem").findBy(Condition.text("Турция")).click();
+        sleep(1000);
+        $("[data-v-08a2bd6c].calendar__field-title").click();
+        $("[class=calendar-popup__arrow-right]").click();
+        $("[class=calendar-popup__arrow-right]").click();
+        $("[class=calendar-popup__arrow-right]").click();
+      //  $("[class=calendar-popup__arrow-right]").click();
+        $(byText("2")).click();
+        $(byText("10")).click();
+        $("[data-v-4fdad086].v-tourists__pinput").click();
+        $("[data-v-4fdad086].v-icon-minus_square").click();
+        $("button.v-search-button").click();
+        attachScreenshot("Поиск");
+    }
+
+
+    public void excursionsCards() {
+        ElementsCollection cards_of_vidacha = $$("div.excursion-card__content").shouldHave(CollectionCondition.sizeGreaterThan(1));  // Ждём, пока появятся карточки
+        cards_of_vidacha.get(1).$("button").click();
+    }
+
+    public void closingBanner() {
+        if ($$("div.popmechanic-close").size() > 0) {
+            $("div.popmechanic-close").click();
+            System.out.println("Баннер закрыт");
+        }
+    }
+
+
+    public void calendarDates() {
+        $("div[data-v-26c18107].calendar__field-dates").shouldBe(Condition.visible, Duration.ofSeconds(10))
+                .click();
+        $$("[data-v-26c18107].calendar-popup__text").findBy(Condition.text("9")).shouldBe(Condition.visible, Duration.ofSeconds(10))
+                .click();
+    }
+
+    public void addToBag() {
+        $("button[class=excursion-modal-main__buttons-btn]").shouldHave(Condition.visible).click();
     }
 
 
@@ -172,7 +227,7 @@ public class AllPages {
         System.out.println("Календарь открыт");
         $("[class=calendar-popup__arrow-right]").click();
         $("[class=calendar-popup__arrow-right]").click();
-       // $("[class=calendar-popup__arrow-right]").click();
+        // $("[class=calendar-popup__arrow-right]").click();
         ElementsCollection dates = $$("div.calendar-popup span.calendar-popup__text");
         dates.get(new Random().nextInt(dates.size())).click();
     }
@@ -193,7 +248,7 @@ public class AllPages {
 
     }
 
-    public void selectFirstAvailableDateFromCardCalendar(){
+    public void selectFirstAvailableDateFromCardCalendar() {
         $("div[searchaffiliation=tourSearch]").click();
         $$("div.calendar-popup__cell-case")
                 .exclude(Condition.cssClass("calendar-popup__cell-gray")) // убрали серые
@@ -202,7 +257,7 @@ public class AllPages {
         $("button[class=excursion-modal-main__buttons-btn]").click();
     }
 
-    public void telegramSend(){
+    public void telegramSend() {
         String bookingText = $("h4.bookingPay__header-text")
                 .shouldBe(exist, Duration.ofSeconds(20))
                 .shouldBe(visible, Duration.ofSeconds(10))
@@ -211,16 +266,16 @@ public class AllPages {
         System.out.println("Номер бронирования: " + bookingNumber);
 
         String message = """
-Бронирование услуги выполнено успешно!
-1. Параметры поиска выставлены.
-2. Карточка услуги из выдачи раскрыта.
-3. Даты в карточке услугм выбраны.
-4. Услуга добавлена в корзину.
-5. Переключение на новую вкладку выполнено.
-6. Авторизация в корзине выполнена.
-7. Данные о туристах заполнены.
-8. Номер бронирования: %s
-""".formatted(bookingNumber);
+                Бронирование услуги выполнено успешно!
+                1. Параметры поиска выставлены.
+                2. Карточка услуги из выдачи раскрыта.
+                3. Даты в карточке услугм выбраны.
+                4. Услуга добавлена в корзину.
+                5. Переключение на новую вкладку выполнено.
+                6. Авторизация в корзине выполнена.
+                7. Данные о туристах заполнены.
+                8. Номер бронирования: %s
+                """.formatted(bookingNumber);
 
         try {
             File screenshotFile = Screenshots.takeScreenShotAsFile();
@@ -240,12 +295,28 @@ public class AllPages {
     }
 
 
+    // Услуги в Аэропорту
+
+
+    public void selectRandomDateFromCalendarAirport() {
+        $$(".calendar__field")
+                .findBy(Condition.text("Даты поездки"))
+                .$(".calendar__field-button")
+                .shouldBe(visible, Duration.ofSeconds(10)).click();
+        System.out.println("Календарь открыт");
+        $("[class=calendar-popup__arrow-right]").click();
+        $("[class=calendar-popup__arrow-right]").click();
+        // $("[class=calendar-popup__arrow-right]").click();
+        ElementsCollection dates = $$("div.calendar-popup span.calendar-popup__text");
+        dates.get(new Random().nextInt(dates.size())).click();
+    }
+
 
     @Attachment(value = "{name}", type = "image/png")
     public byte[] attachScreenshot(String name) {
         return ((TakesScreenshot) getWebDriver()).getScreenshotAs(OutputType.BYTES);
     }
-    }
+}
 
 
 
