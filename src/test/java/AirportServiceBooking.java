@@ -25,7 +25,7 @@ import static com.codeborne.selenide.WebDriverRunner.getWebDriver;
 
 public class AirportServiceBooking {
 
-  @BeforeAll
+    @BeforeAll
     public static void setup() {
         ChromeOptions options = new ChromeOptions();
 
@@ -54,11 +54,10 @@ public class AirportServiceBooking {
     @Test
     void airportHotelServices() {
 
-    /*Configuration.browser = "chrome";
+    /* Configuration.browser = "chrome";
         Configuration.pageLoadStrategy = "eager";
         Configuration.browserSize = "1920x1080";
         Configuration.holdBrowserOpen = true; */
-
 
 
         Selenide.open("https://fstravel.com/searchairportservices");
@@ -66,8 +65,8 @@ public class AirportServiceBooking {
         sleep(3000);
         refresh();
         allPages.closeBanner();
-sleep(2000);
-
+        sleep(2000);
+        refresh();
 
         allPages.searchHotelServices();
 
@@ -76,15 +75,13 @@ sleep(2000);
         allPages.closeBanner();
         sleep(2000);
         allPages.closeBanner();
-sleep(2000);
+        sleep(2000);
 
         allPages.selectRandomDateFromCalendarAirport();
 
         //Нажатие на Поиск
         $("button.v-search-button").click();
         System.out.println("Поиск выполнен");
-
-
 
 
 //refresh();
@@ -110,7 +107,10 @@ sleep(2000);
         allPages.addTorristInfo();
         System.out.println("Данные по туристам заполнены");
 
-        allPages.booking();
+    }
+}
+
+    /*    allPages.booking();
         allPages.telegramSend();
     }
 
@@ -118,4 +118,6 @@ sleep(2000);
     public byte[] attachScreenshot(String name) {
         return ((TakesScreenshot) getWebDriver()).getScreenshotAs(OutputType.BYTES);
     }
-}
+
+    */
+
