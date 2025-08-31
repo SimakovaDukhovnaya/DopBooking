@@ -1,0 +1,116 @@
+import com.codeborne.selenide.*;
+import com.codeborne.selenide.Configuration;
+import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Test;
+import org.openqa.selenium.OutputType;
+import org.openqa.selenium.TakesScreenshot;
+import org.openqa.selenium.chrome.ChromeOptions;
+import pages.AllPages;
+
+
+import static com.codeborne.selenide.Condition.text;
+import static com.codeborne.selenide.Selenide.*;
+
+import java.time.Duration;
+import io.qameta.allure.*;
+
+import static com.codeborne.selenide.Selectors.byText;
+import static com.codeborne.selenide.WebDriverRunner.getWebDriver;
+
+
+public class CertificatesBooking {
+
+    @BeforeAll
+  public static void setup() {
+        ChromeOptions options = new ChromeOptions();
+
+        // headless для разных версий Chrome
+        options.addArguments("--headless=new");
+        options.addArguments("--headless");
+
+        // маскировка
+        options.addArguments("--disable-blink-features=AutomationControlled");
+        options.addArguments("user-agent=Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) "
+                + "AppleWebKit/537.36 (KHTML, like Gecko) "
+                + "Chrome/115.0.0.0 Safari/537.36");
+
+        // стабильность в CI
+        options.addArguments("--no-sandbox");
+        options.addArguments("--disable-dev-shm-usage");
+
+        Configuration.browser = "chrome";
+        Configuration.browserCapabilities = options;
+        Configuration.pageLoadStrategy = "eager";
+        Configuration.browserSize = "1920x1080";
+
+        //   Configuration.headless = false;
+    }
+
+
+
+
+    @Test
+    public void certificatesBooking() {
+   /*    Configuration.browser = "chrome";
+        Configuration.pageLoadStrategy = "eager";
+        Configuration.browserSize = "1920x1080";
+        Configuration.holdBrowserOpen = true;
+*/
+        open("https://fstravel.com/certificates");
+        System.out.println("Страница открыта");
+        sleep(5000);
+
+        refresh();
+        sleep(5000);
+        refresh();
+
+        AllPages allPages = new AllPages();
+        allPages.closingBanner();
+
+
+        sleep(5000);
+
+        allPages.closingBanner();
+
+
+
+        $(".v-icon-chevron-down-bold").shouldBe(Condition.visible, Duration.ofSeconds(10)).click();
+
+        sleep(7000);
+
+        allPages.closingBanner();
+System.out.println("Сумма сертификата выбрана");
+
+        $$("input#name.form__field").get(0).setValue("имяТуриста");
+        $$("input#name.form__field").get(1).setValue("фамилияТуриста");
+        $$("input.vti__input").get(0).setValue("7900123456");
+        $$("input.vti__input").get(1).setValue("7900123456");
+        $$("input.form__field#email").get(0).setValue("javaFsAutotest@fstravel.com");
+        $$("input.form__field#email").get(1).setValue("javaFsAutotest@fstravel.com");
+        $(byText("Добавить в корзину")).click();
+System.out.println("Данные Отправителя/Получателя заполнены");
+
+        switchTo().window(1);
+System.out.println("Переход на новую вкладку выполнен");
+        allPages.authInBag();
+
+
+        allPages.addToristinfoCertificates();
+System.out.println("Данные по туристу в корзине заполнены");
+
+
+        sleep(5000);
+
+        allPages.booking();
+        sleep(10000);
+        allPages.telegramSendCertificates();
+
+    }
+
+    @Attachment(value = "{name}", type = "image/png")
+    public byte[] attachScreenshot(String name) {
+        return ((TakesScreenshot) getWebDriver()).getScreenshotAs(OutputType.BYTES);
+    }
+
+}

@@ -316,6 +316,51 @@ public class AllPages {
     public byte[] attachScreenshot(String name) {
         return ((TakesScreenshot) getWebDriver()).getScreenshotAs(OutputType.BYTES);
     }
+
+
+    //Сертификаты
+
+    public void telegramSendCertificates() {
+        String bookingText = $("h4.bookingPay__header-text")
+                .shouldBe(Condition.exist, Duration.ofSeconds(20))
+                .shouldBe(Condition.visible, Duration.ofSeconds(10))
+                .getText();
+        String bookingNumber = bookingText.replaceAll("\\D+", "");
+        System.out.println("Номер бронирования: " + bookingNumber);
+
+        String message = """
+Бронирование Сертификата выполнено успешно!
+1. Переход на страницу сертификатов выполнен
+2. Данные отправителя/получателя заполнены
+3. Сертификат добавлен в корзину
+4. Авторизация в корзине выполнена
+5. Данные по туристу заполнены
+6. Номер бронирования: %s
+""".formatted(bookingNumber);
+
+        try {
+            File screenshotFile = Screenshots.takeScreenShotAsFile();
+            byte[] screenshot = Files.readAllBytes(screenshotFile.toPath());
+            TelegramBotSender.sendMessageWithScreenshot(message, screenshot);
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+
+    public void addToristinfoCertificates() {
+        $("#lastName").shouldBe(Condition.visible, Duration.ofSeconds(5)).setValue("АвтоИванов");
+        sleep(1000);
+        $("#firstName").shouldBe(Condition.visible, Duration.ofSeconds(5)).setValue("АвтоСергей");
+        sleep(1000);
+        $("#middleName").shouldBe(Condition.visible, Duration.ofSeconds(5)).setValue("АвтоИванович");
+        sleep(1000);
+        $("#lastName").shouldBe(Condition.visible, Duration.ofSeconds(5)).setValue("АвтоИванов");
+        $(byText("Номер документа")).parent().$("input").setValue("124416");
+        $(byText("Cерия документа")).parent().$("input").setValue("1234");
+    }
+
+
+
 }
 
 

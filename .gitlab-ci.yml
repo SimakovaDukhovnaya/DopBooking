@@ -6,10 +6,13 @@ stages:
 test-job:
   stage: test
   script:
+    - ./gradlew clean test --tests "HotelServicesBooking"
+    - ./gradlew clean test --tests "ExcursionsBooking"
     - ./gradlew clean test --tests "AirportServiceBooking"
-
+    - ./gradlew clean test --tests "CertificatesBooking"
   artifacts:
     when: always
     paths:
       - build/reports/tests/test
       - build/allure-results
+  when: always

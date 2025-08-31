@@ -25,9 +25,9 @@ import static com.codeborne.selenide.WebDriverRunner.getWebDriver;
 
 public class AirportServiceBooking {
 
-   @BeforeAll
+    @BeforeAll
     public static void setup() {
-       ChromeOptions options = new ChromeOptions();
+        ChromeOptions options = new ChromeOptions();
 
         // headless для разных версий Chrome
         options.addArguments("--headless=new");
@@ -111,10 +111,8 @@ public class AirportServiceBooking {
         allPages.addTorristInfo();
         System.out.println("Данные по туристам заполнены");
 
-    }
-}
 
-    /*    allPages.booking();
+        allPages.booking();
         allPages.telegramSend();
     }
 
@@ -122,6 +120,6 @@ public class AirportServiceBooking {
     public byte[] attachScreenshot(String name) {
         return ((TakesScreenshot) getWebDriver()).getScreenshotAs(OutputType.BYTES);
     }
+}
 
-    */
 
