@@ -51,37 +51,35 @@ public class AirportServiceBooking {
         //   Configuration.headless = false;
     }
 
+
     @Test
     void airportHotelServices() {
 
-  /*  Configuration.browser = "chrome";
+   /* Configuration.browser = "chrome";
         Configuration.pageLoadStrategy = "eager";
         Configuration.browserSize = "1920x1080";
         Configuration.holdBrowserOpen = true;
 
-   */
+*/
 
 
         Selenide.open("https://fstravel.com/searchairportservices");
         AllPages allPages = new AllPages();
 
         allPages.closeBanner();
-
-allPages.closeBanner();
-refresh();
-        allPages.searchHotelServices();
-        System.out.println("Страна отправления/город прибытия выбраны");
         allPages.closeBanner();
-sleep(2000);
-
         refresh();
+        sleep(7000);
+        refresh();
+        sleep(7000);
+        refresh();
+        sleep(7000);
+
+
+        allPages.closeBanner();
         allPages.searchHotelServices();
+
         System.out.println("Страна отправления/город прибытия выбраны");
-
-        allPages.closeBanner();
-
-        allPages.closeBanner();
-
 
         allPages.selectRandomDateFromCalendarAirport();
 
