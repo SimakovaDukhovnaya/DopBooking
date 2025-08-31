@@ -7,9 +7,9 @@ test-job:
   stage: test
   script:
     - ./gradlew clean test --tests "HotelServicesBooking"
-    - ./gradlew clean test --tests "ExcursionsBooking"
     - ./gradlew clean test --tests "AirportServiceBooking"
     - ./gradlew clean test --tests "CertificatesBooking"
+    - ./gradlew clean test --tests "ExcursionsBooking"
   artifacts:
     when: always
     paths:
