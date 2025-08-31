@@ -54,10 +54,10 @@ public class AirportServiceBooking {
     @Test
     void airportHotelServices() {
 
-    Configuration.browser = "chrome";
+    /*Configuration.browser = "chrome";
         Configuration.pageLoadStrategy = "eager";
         Configuration.browserSize = "1920x1080";
-        Configuration.holdBrowserOpen = true;
+        Configuration.holdBrowserOpen = true; */
 
 
 
