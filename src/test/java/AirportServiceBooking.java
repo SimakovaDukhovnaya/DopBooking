@@ -65,7 +65,7 @@ public class AirportServiceBooking {
         sleep(3000);
         refresh();
         allPages.closeBanner();
-        sleep(2000);
+        sleep(5000);
         refresh();
 
         allPages.searchHotelServices();
