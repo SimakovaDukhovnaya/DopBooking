@@ -67,7 +67,19 @@ public class CertificatesBooking {
 
         AllPages allPages = new AllPages();
         allPages.closingBanner();
-
+        allPages.closeBanner();
+        allPages.closeBanner();
+        refresh();
+        sleep(7000);
+        System.out.println("Слип 7");
+        refresh();
+        System.out.println("рефреш");
+        sleep(7000);
+        System.out.println("Слип 7");
+        refresh();
+        System.out.println("Рефреш");
+        sleep(7000);
+        System.out.println("Слип 7");
 
         sleep(5000);
 

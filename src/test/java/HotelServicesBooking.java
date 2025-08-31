@@ -65,6 +65,22 @@ public class HotelServicesBooking {
 */
         Selenide.open("https://fstravel.com/searchhotelservices");
         AllPages allPages = new AllPages();
+
+        allPages.closingBanner();
+        allPages.closeBanner();
+        allPages.closeBanner();
+        refresh();
+        sleep(7000);
+        System.out.println("Слип 7");
+        refresh();
+        System.out.println("рефреш");
+        sleep(7000);
+        System.out.println("Слип 7");
+        refresh();
+        System.out.println("Рефреш");
+        sleep(7000);
+        System.out.println("Слип 7");
+
         allPages.searchHotelServices();
 
 
