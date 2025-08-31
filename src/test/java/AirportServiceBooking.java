@@ -25,7 +25,7 @@ import static com.codeborne.selenide.WebDriverRunner.getWebDriver;
 
 public class AirportServiceBooking {
 
-  /*  @BeforeAll
+   @BeforeAll
     public static void setup() {
         ChromeOptions options = new ChromeOptions();
 
@@ -50,15 +50,15 @@ public class AirportServiceBooking {
 
         //   Configuration.headless = false;
     }
-*/
+
     @Test
     void airportHotelServices() {
 
-    Configuration.browser = "chrome";
+   /* Configuration.browser = "chrome";
         Configuration.pageLoadStrategy = "eager";
         Configuration.browserSize = "1920x1080";
         Configuration.holdBrowserOpen = true;
-
+*/
 
         Selenide.open("https://fstravel.com/searchairportservices");
         AllPages allPages = new AllPages();
