@@ -115,7 +115,6 @@ System.out.println("Данные по туристу в корзине запо�
         sleep(5000);
 
         allPages.booking();
-        sleep(10000);
         allPages.telegramSend();
 
     }
