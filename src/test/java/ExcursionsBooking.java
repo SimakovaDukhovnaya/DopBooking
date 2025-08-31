@@ -56,7 +56,14 @@ public class ExcursionsBooking {
         Selenide.open("https://fstravel.com/searchexcursions");
         AllPages allPages = new AllPages();
         allPages.searchHotelServices();
-
+        allPages.closeBanner();
+        allPages.closeBanner();
+        refresh();
+        sleep(7000);
+        refresh();
+        sleep(7000);
+        refresh();
+        sleep(7000);
 
         System.out.println("Страна отправления/город прибытия выбраны");
 
