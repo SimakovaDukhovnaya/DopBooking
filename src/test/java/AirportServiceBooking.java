@@ -27,7 +27,7 @@ public class AirportServiceBooking {
 
    @BeforeAll
     public static void setup() {
-        ChromeOptions options = new ChromeOptions();
+       ChromeOptions options = new ChromeOptions();
 
         // headless для разных версий Chrome
         options.addArguments("--headless=new");
@@ -54,27 +54,34 @@ public class AirportServiceBooking {
     @Test
     void airportHotelServices() {
 
-   /* Configuration.browser = "chrome";
+  /*  Configuration.browser = "chrome";
         Configuration.pageLoadStrategy = "eager";
         Configuration.browserSize = "1920x1080";
         Configuration.holdBrowserOpen = true;
-*/
+
+   */
+
 
         Selenide.open("https://fstravel.com/searchairportservices");
         AllPages allPages = new AllPages();
-        sleep(3000);
-        refresh();
-        allPages.closeBanner();
-        refresh();
-allPages.closeBanner();
-        allPages.searchHotelServices();
 
+        allPages.closeBanner();
+
+allPages.closeBanner();
+refresh();
+        allPages.searchHotelServices();
         System.out.println("Страна отправления/город прибытия выбраны");
-        sleep(2000);
         allPages.closeBanner();
-        sleep(2000);
+sleep(2000);
+
+        refresh();
+        allPages.searchHotelServices();
+        System.out.println("Страна отправления/город прибытия выбраны");
+
         allPages.closeBanner();
-        sleep(2000);
+
+        allPages.closeBanner();
+
 
         allPages.selectRandomDateFromCalendarAirport();
 
