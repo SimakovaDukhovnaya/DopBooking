@@ -1,19 +1,23 @@
 import com.codeborne.selenide.*;
-import com.codeborne.selenide.Configuration;
 import org.junit.jupiter.api.BeforeAll;
-import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.openqa.selenium.OutputType;
 import org.openqa.selenium.TakesScreenshot;
 import org.openqa.selenium.chrome.ChromeOptions;
 import pages.AllPages;
+import pages.TelegramBotSender;
+import com.codeborne.selenide.Condition;
+import com.codeborne.selenide.Configuration;
+import com.codeborne.selenide.ElementsCollection;
+import com.codeborne.selenide.Selenide;
+import io.qameta.allure.*;
+import static com.codeborne.selenide.Selenide.sleep;
 
-
-import static com.codeborne.selenide.Condition.text;
-import static com.codeborne.selenide.Selenide.*;
 
 import java.time.Duration;
-import io.qameta.allure.*;
+import java.util.Random;
+
+import static com.codeborne.selenide.Selenide.*;
 
 import static com.codeborne.selenide.Selectors.byText;
 import static com.codeborne.selenide.WebDriverRunner.getWebDriver;
@@ -21,7 +25,7 @@ import static com.codeborne.selenide.WebDriverRunner.getWebDriver;
 
 public class CertificatesBooking {
 
-    @BeforeAll
+ @BeforeAll
   public static void setup() {
         ChromeOptions options = new ChromeOptions();
 
@@ -52,11 +56,11 @@ public class CertificatesBooking {
 
     @Test
     public void certificatesBooking() {
-   /*    Configuration.browser = "chrome";
+        Configuration.browser = "chrome";
         Configuration.pageLoadStrategy = "eager";
         Configuration.browserSize = "1920x1080";
         Configuration.holdBrowserOpen = true;
-*/
+
         open("https://fstravel.com/certificates");
         System.out.println("Страница открыта");
         sleep(5000);
@@ -86,13 +90,12 @@ public class CertificatesBooking {
         allPages.closingBanner();
 
 
-
         $(".v-icon-chevron-down-bold").shouldBe(Condition.visible, Duration.ofSeconds(10)).click();
 
         sleep(7000);
 
         allPages.closingBanner();
-System.out.println("Сумма сертификата выбрана");
+        System.out.println("Сумма сертификата выбрана");
 
         $$("input#name.form__field").get(0).setValue("имяТуриста");
         $$("input#name.form__field").get(1).setValue("фамилияТуриста");
@@ -101,15 +104,15 @@ System.out.println("Сумма сертификата выбрана");
         $$("input.form__field#email").get(0).setValue("javaFsAutotest@fstravel.com");
         $$("input.form__field#email").get(1).setValue("javaFsAutotest@fstravel.com");
         $(byText("Добавить в корзину")).click();
-System.out.println("Данные Отправителя/Получателя заполнены");
+        System.out.println("Данные Отправителя/Получателя заполнены");
 
         switchTo().window(1);
-System.out.println("Переход на новую вкладку выполнен");
+        System.out.println("Переход на новую вкладку выполнен");
         allPages.authInBag();
 
 
         allPages.addToristinfoCertificates();
-System.out.println("Данные по туристу в корзине заполнены");
+        System.out.println("Данные по туристу в корзине заполнены");
 
 
         sleep(5000);
@@ -123,5 +126,9 @@ System.out.println("Данные по туристу в корзине запо�
     public byte[] attachScreenshot(String name) {
         return ((TakesScreenshot) getWebDriver()).getScreenshotAs(OutputType.BYTES);
     }
-
 }
+
+
+
+
+

@@ -12,7 +12,7 @@ import java.nio.charset.StandardCharsets;
 public class TelegramBotSender {
 
     private static final String TOKEN = "7627142560:AAHV73ovchgTukn4HUdlOQUNSptiXZDiNA8";
-    private static final String CHAT_ID = "-1002416412382"; // ← сюда вставь chat_id
+    private static final String CHAT_ID = "6164103463"; // ← сюда вставь chat_id
 
     public static void sendMessage(String message) {
         try {
