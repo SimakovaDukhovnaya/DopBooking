@@ -117,8 +117,8 @@ public class CertificatesBooking {
 
         sleep(5000);
 
-        allPages.booking();
-        allPages.telegramSend();
+        allPages.bookingCertificates();
+        allPages.telegramSendCertificates();
 
     }
 

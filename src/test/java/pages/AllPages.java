@@ -359,6 +359,18 @@ public class AllPages {
         $(byText("Cерия документа")).parent().$("input").setValue("1234");
     }
 
+    public void bookingCertificates() {
+        ElementsCollection buttons = $$("div.theme-yellow-booking");
+
+        for (SelenideElement btn : buttons) {
+            if (btn.is(Condition.visible) && btn.is(Condition.enabled)) {
+                btn.scrollIntoView("{behavior: 'smooth', block: 'center'}"); // Скролим в центр
+                btn.click();
+                break; // после клика выходим
+            }
+        }
+    }
+
 
 
 }
