@@ -239,6 +239,8 @@ public class AllPages {
     }
 
 
+
+
     public void closeBanner() {
         if ($$("div.popmechanic-close").size() > 0) {
             $("div.popmechanic-close").click();
@@ -309,6 +311,24 @@ public class AllPages {
         // $("[class=calendar-popup__arrow-right]").click();
         ElementsCollection dates = $$("div.calendar-popup span.calendar-popup__text");
         dates.get(new Random().nextInt(dates.size())).click();
+    }
+
+    public void chooseRandomResultCard2() {
+        // Ждем, пока хотя бы одна карточка появится и будет видима
+        ElementsCollection hotelServiceCards = $$("button.excursion-card__content-btn")
+                .filter(Condition.visible)
+                .shouldHave(CollectionCondition.sizeGreaterThan(0), Duration.ofSeconds(10));
+
+        // Выбираем случайную видимую карточку
+        SelenideElement randomCard = hotelServiceCards.get(new Random().nextInt(hotelServiceCards.size()));
+
+        // Прокручиваем до элемента, чтобы клик точно сработал
+        randomCard.scrollIntoView(true);
+
+        // Кликаем через actions на случай перекрытия
+        actions().moveToElement(randomCard).click().perform();
+
+        System.out.println("Выбрана случайная карточка услуги");
     }
 
 
