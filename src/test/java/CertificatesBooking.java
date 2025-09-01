@@ -31,9 +31,8 @@ public class CertificatesBooking {
 
         // headless для разных версий Chrome
         options.addArguments("--headless=new");
-        options.addArguments("--headless");
 
-        // маскировка
+        // маскировка от детекторов
         options.addArguments("--disable-blink-features=AutomationControlled");
         options.addArguments("user-agent=Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) "
                 + "AppleWebKit/537.36 (KHTML, like Gecko) "
@@ -42,16 +41,19 @@ public class CertificatesBooking {
         // стабильность в CI
         options.addArguments("--no-sandbox");
         options.addArguments("--disable-dev-shm-usage");
+        options.addArguments("--window-size=1920,1080");
 
         Configuration.browser = "chrome";
         Configuration.browserCapabilities = options;
-        Configuration.pageLoadStrategy = "eager";
-        Configuration.browserSize = "1920x1080";
 
-        //   Configuration.headless = false;
+        // Selenide настройки
+        Configuration.pageLoadStrategy = "eager";
+        Configuration.browserSize = null; // уже через ChromeOptions задаём размер
+        Configuration.timeout = 10000; // тайм-аут ожидания элементов 10 сек
     }
 
 
+    //   Configuration.headless = false;
 
 
     @Test
@@ -111,15 +113,23 @@ public class CertificatesBooking {
         System.out.println("Переход на новую вкладку выполнен");
         sleep(5000);
         allPages.authInBag();
-System.out.println("Авторизация выполнена");
+        System.out.println("Авторизация выполнена");
 
         allPages.addToristinfoCertificates();
         System.out.println("Данные по туристу в корзине заполнены");
+
+        refresh();
+        sleep(2000);
+        allPages.addToristinfoCertificates();
 
 
         sleep(6000);
 
         allPages.bookingCertificates();
+        sleep(2000); //23
+
+
+
         allPages.telegramSendCertificates();
 
     }
@@ -129,7 +139,6 @@ System.out.println("Авторизация выполнена");
         return ((TakesScreenshot) getWebDriver()).getScreenshotAs(OutputType.BYTES);
     }
 }
-
 
 
 
