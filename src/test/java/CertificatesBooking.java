@@ -124,6 +124,8 @@ public class CertificatesBooking {
 refresh();
 sleep(2000);
         allPages.addToristinfoCertificates();
+sleep(2000);
+        allPages.addToristinfoCertificates();
 
 
         sleep(6000);
