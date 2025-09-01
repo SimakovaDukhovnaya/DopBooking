@@ -15,5 +15,4 @@ test-job:
     paths:
       - build/reports/tests/test
       - build/allure-results
-  when: manual
-
+  when: always
