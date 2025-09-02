@@ -94,13 +94,12 @@ public class HotelServicesBooking {
         System.out.println("Поиск выполнен");
 
 
+sleep(1000);
 
-
+//sleep(2000);
 //refresh();
-sleep(2000);
-refresh();
-sleep(6000);
-allPages.closeBanner();
+//sleep(6000);
+//allPages.closeBanner();
         allPages.chooseRandomResultCard();
         System.out.println("Случайная карточка из выдачи раскрыта");
 

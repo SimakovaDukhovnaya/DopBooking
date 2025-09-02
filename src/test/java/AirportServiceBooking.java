@@ -89,10 +89,12 @@ public class AirportServiceBooking {
 
 
 //refresh();
-        sleep(2000);
+        sleep(3000);
         refresh();
-        sleep(4000);
+        sleep(1000);
         allPages.closeBanner();
+
+
         allPages.chooseRandomResultCard();
         System.out.println("Случайная карточка из выдачи раскрыта");
 
