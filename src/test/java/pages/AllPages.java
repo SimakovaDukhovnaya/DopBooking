@@ -238,6 +238,15 @@ public class AllPages {
         hotelServiceCards.get(new Random().nextInt(hotelServiceCards.size())).click();
     }
 
+    public void chooseRandomResultCard2() {
+        ElementsCollection hotelServiceCards = $$("button.excursion-card__content-btn")
+                .shouldBe(CollectionCondition.sizeGreaterThan(0), Duration.ofSeconds(10));
+
+        int randomIndex = new Random().nextInt(hotelServiceCards.size());
+        hotelServiceCards.get(randomIndex).click();
+        System.out.println("Клик по случайной карточке #" + randomIndex);
+    }
+
 
     public void closeBannerVarvara() {
         ElementsCollection banners = $$("button[data-fl-close]");

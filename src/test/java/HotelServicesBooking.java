@@ -104,7 +104,7 @@ allPages.closeBannerVarvara2();
 allPages.closeBanner();
 
 
-        allPages.chooseRandomResultCard();
+        allPages.chooseRandomResultCard2();
         System.out.println("Случайная карточка из выдачи раскрыта");
 
         allPages.selectFirstAvailableDateFromCardCalendar();
