@@ -336,7 +336,7 @@ public class AllPages {
         dates.get(new Random().nextInt(dates.size())).click();
     }
 
-    public void chooseRandomResultCard2() {
+    public void chooseRandomResultCard3() {
         // Ждем, пока хотя бы одна карточка появится и будет видима
         ElementsCollection hotelServiceCards = $$("button.excursion-card__content-btn")
                 .filter(Condition.visible)
