@@ -69,8 +69,8 @@ public class ExcursionsBooking {
         System.out.println("Слип 7");
         refresh();
         System.out.println("Рефреш");
-        sleep(7000);
         System.out.println("Слип 7");
+sleep(500);
 
         allPages.searchHotelServices();
 
@@ -86,11 +86,13 @@ public class ExcursionsBooking {
         System.out.println("Поиск выполнен");
 
 
-        sleep(2000);
-      //  refresh();
-        sleep(4000);
+        sleep(1000);
+        allPages.closeBannerVarvara();
         allPages.closeBanner();
-        allPages.chooseRandomResultCard();
+        sleep(1000);
+        allPages.closeBannerVarvara2();
+        allPages.closeBanner();
+        allPages.chooseRandomResultCard2();
         System.out.println("Случайная карточка из выдачи раскрыта");
         allPages.closeBanner();
 
