@@ -169,7 +169,7 @@ public class AllPages {
         $("[class=calendar-popup__arrow-right]").click();
         $("[class=calendar-popup__arrow-right]").click();
         $("[class=calendar-popup__arrow-right]").click();
-      //  $("[class=calendar-popup__arrow-right]").click();
+        //  $("[class=calendar-popup__arrow-right]").click();
         $(byText("2")).click();
         $(byText("10")).click();
         $("[data-v-4fdad086].v-tourists__pinput").click();
@@ -239,6 +239,21 @@ public class AllPages {
     }
 
 
+    public void closeBannerVarvara() {
+        ElementsCollection banners = $$("button[data-fl-close]");
+        if (!banners.isEmpty() && banners.first().is(visible)) {
+            banners.first().click();
+        }
+    }
+
+    public void closeBannerVarvara2() {
+        if ($$("button[data-fl-close]").size() > 0) {
+            $("button[data-fl-close]").click();
+            System.out.println("Баннер закрыт");
+        } else {
+            System.out.println("Баннер не появился");
+        }
+    }
 
 
     public void closeBanner() {
@@ -246,9 +261,8 @@ public class AllPages {
             $("div.popmechanic-close").click();
             System.out.println("Баннер закрыт");
         }
-
-
     }
+
 
     public void selectFirstAvailableDateFromCardCalendar() {
         $("div[searchaffiliation=tourSearch]").click();
