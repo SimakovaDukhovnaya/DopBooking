@@ -88,14 +88,16 @@ public class AirportServiceBooking {
         System.out.println("Поиск выполнен");
 
 
-//refresh();
-        sleep(2000);
-        refresh();
-        sleep(6000);
+        sleep(1000);
+        allPages.closeBannerVarvara();
         allPages.closeBanner();
-        refresh();
+        sleep(1000);
+        allPages.closeBannerVarvara2();
+        allPages.closeBanner();
 
-        allPages.chooseRandomResultCard();
+
+        allPages.chooseRandomResultCard2();
+
         System.out.println("Случайная карточка из выдачи раскрыта");
 
         allPages.selectFirstAvailableDateFromCardCalendar();
