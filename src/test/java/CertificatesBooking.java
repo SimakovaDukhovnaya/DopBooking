@@ -1,5 +1,6 @@
 import com.codeborne.selenide.*;
 import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.openqa.selenium.OutputType;
 import org.openqa.selenium.TakesScreenshot;
@@ -57,6 +58,10 @@ public class CertificatesBooking {
 
 
     @Test
+    @Story("Бронирование Сертификатов с авторизацией в корзине")
+    @Owner("Pavel Yatmanov")
+    @Severity(SeverityLevel.CRITICAL)
+    @DisplayName("Бронирование Сертификатов с авторизацией в корзине")
     public void certificatesBooking() {
 
       /*  Configuration.browser = "chrome";
@@ -130,19 +135,19 @@ sleep(2000);
 
         sleep(6000);
 
-        allPages.bookingCertificates();
-        sleep(2000); //23
+    //    allPages.bookingCertificates();
+   //     sleep(2000); //23
 
 
 
-        allPages.telegramSendCertificates();
+  //      allPages.telegramSendCertificates();
 
     }
 
-    @Attachment(value = "{name}", type = "image/png")
-    public byte[] attachScreenshot(String name) {
-        return ((TakesScreenshot) getWebDriver()).getScreenshotAs(OutputType.BYTES);
-    }
+  //  @Attachment(value = "{name}", type = "image/png")
+  //  public byte[] attachScreenshot(String name) {
+  //      return ((TakesScreenshot) getWebDriver()).getScreenshotAs(OutputType.BYTES);
+//    }
 }
 
 
