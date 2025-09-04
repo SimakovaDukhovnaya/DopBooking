@@ -1,6 +1,7 @@
 stages:
   - test
   - report
+  - pages
 
 test-job:
   stage: test
@@ -10,7 +11,6 @@ test-job:
   artifacts:
     when: always
     paths:
-      - build/reports/tests/test
       - build/allure-results
   when: always
 
@@ -26,3 +26,13 @@ allure-report:
     paths:
       - build/reports/allure-report
   when: always
+
+pages:
+  stage: pages
+  script:
+    - cp -r build/reports/allure-report/* public/
+  artifacts:
+    paths:
+      - public
+  only:
+    - main
