@@ -16,7 +16,7 @@ test-job:
 
 allure-report:
   stage: report
-  image: allure/allure:2.24.0
+  image: frankescobar/allure-docker-service:latest
   dependencies:
     - test-job
   script:
