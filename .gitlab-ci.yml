@@ -11,10 +11,8 @@ test-job:
   image: selenium/standalone-chrome:latest
   script:
     script:
-      - ./gradlew clean test --tests "ExcursionsBooking"
-      - ./gradlew test --tests "HotelServicesBooking"
-      - ./gradlew test --tests "CertificatesBooking"
-      - ./gradlew test --tests "AirportServiceBooking"
+      script:
+        - ./gradlew clean test --tests "ExcursionsBooking,HotelServicesBooking,CertificatesBooking,AirportServiceBooking"
   artifacts:
     when: always
     paths:
