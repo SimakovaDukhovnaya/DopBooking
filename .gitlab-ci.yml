@@ -3,6 +3,9 @@ stages:
   - report
   - pages
 
+# -----------------------------
+# 1. Запуск тестов
+# -----------------------------
 test-job:
   stage: test
   image: selenium/standalone-chrome:latest
@@ -14,6 +17,9 @@ test-job:
       - build/allure-results
   when: always
 
+# -----------------------------
+# 2. Генерация Allure отчёта
+# -----------------------------
 allure-report:
   stage: report
   image: frankescobar/allure-docker-service:latest
@@ -27,9 +33,13 @@ allure-report:
       - build/reports/allure-report
   when: always
 
+# -----------------------------
+# 3. Публикация на GitLab Pages
+# -----------------------------
 pages:
   stage: pages
   script:
+    - mkdir -p public
     - cp -r build/reports/allure-report/* public/
   artifacts:
     paths:
