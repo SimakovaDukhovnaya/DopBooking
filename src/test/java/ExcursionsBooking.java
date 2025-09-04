@@ -1,5 +1,7 @@
 import com.codeborne.selenide.*;
+import com.codeborne.selenide.logevents.SelenideLogger;
 import io.qameta.allure.*;
+import io.qameta.allure.selenide.AllureSelenide;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
@@ -39,6 +41,12 @@ public class ExcursionsBooking {
         Configuration.browserCapabilities = options;
         Configuration.pageLoadStrategy = "eager";
         Configuration.browserSize = "1920x1080";
+
+        // автоматические вложения в Allure при падениях
+        SelenideLogger.addListener("AllureSelenide",
+                new AllureSelenide()
+                        .screenshots(true)
+                        .savePageSource(true));
 
         //   Configuration.headless = false;
     }
@@ -87,7 +95,7 @@ public class ExcursionsBooking {
         allPages.selectRandomDateFromCalendarExc();
 
         //Нажатие на Поиск
-        $("button.v-search-button").click();
+        $("button.v-se222arch-button").click();
         System.out.println("Поиск выполнен");
 
 
