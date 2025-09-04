@@ -1,18 +1,11 @@
-workflow:
-  rules:
-    - if: $CI_PIPELINE_SOURCE == "web"   # запуск только вручную через кнопку "Run pipeline"
-    - when: never                        # всё остальное блокируем
-
 stages:
   - test
   - report
   - pages
 
-# -----------------------------
-# 1. Запуск тестов
-# -----------------------------
 test-job:
   stage: test
+  when: manual     # <-- кнопка для старта пайплайна
   image: selenium/standalone-chrome:latest
   script:
     - ./gradlew clean test --tests "ExcursionsBooking"
@@ -24,9 +17,6 @@ test-job:
     paths:
       - build/allure-results
 
-# -----------------------------
-# 2. Генерация Allure отчёта
-# -----------------------------
 allure-report:
   stage: report
   image: frankescobar/allure-docker-service:latest
@@ -39,9 +29,6 @@ allure-report:
     paths:
       - build/reports/allure-report
 
-# -----------------------------
-# 3. Публикация на GitLab Pages
-# -----------------------------
 pages:
   stage: pages
   script:
