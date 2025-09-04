@@ -20,11 +20,12 @@ allure-report:
   image: openjdk:21-jdk
   dependencies:
     - test-job
+  before_script:
+    - apt-get update && apt-get install -y xargs
   script:
     - ./gradlew allureReport
   artifacts:
     when: always
     paths:
       - build/reports/allure-report
-  only:
-    - branches
+  when: always
