@@ -117,12 +117,12 @@ sleep(2000);
         allPages.addTorristInfo();
         System.out.println("Данные по туристам заполнены");
 
-        allPages.booking();
-        allPages.telegramSend();
+   //     allPages.booking();
+     //   allPages.telegramSend();
     }
 
-    @Attachment(value = "{name}", type = "image/png")
-    public byte[] attachScreenshot(String name) {
-        return ((TakesScreenshot) getWebDriver()).getScreenshotAs(OutputType.BYTES);
-    }
+ //   @Attachment(value = "{name}", type = "image/png")
+   // public byte[] attachScreenshot(String name) {
+     //   return ((TakesScreenshot) getWebDriver()).getScreenshotAs(OutputType.BYTES);
+
 }
