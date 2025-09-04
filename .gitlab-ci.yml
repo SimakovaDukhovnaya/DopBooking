@@ -1,3 +1,7 @@
+workflow:
+  rules:
+    - when: manual   # 🔹 весь пайплайн запускается только вручную
+
 stages:
   - test
   - report
@@ -10,15 +14,14 @@ test-job:
   stage: test
   image: selenium/standalone-chrome:latest
   script:
-      - ./gradlew clean test --tests "ExcursionsBooking"
-      - ./gradlew test --tests "HotelServicesBooking"
-      - ./gradlew test --tests "CertificatesBooking"
-      - ./gradlew test --tests "AirportServiceBooking"
+    - ./gradlew clean test --tests "ExcursionsBooking"
+    - ./gradlew test --tests "HotelServicesBooking"
+    - ./gradlew test --tests "CertificatesBooking"
+    - ./gradlew test --tests "AirportServiceBooking"
   artifacts:
     when: always
     paths:
       - build/allure-results
-  when: always
 
 # -----------------------------
 # 2. Генерация Allure отчёта
@@ -34,7 +37,6 @@ allure-report:
     when: always
     paths:
       - build/reports/allure-report
-  when: always
 
 # -----------------------------
 # 3. Публикация на GitLab Pages
@@ -47,5 +49,3 @@ pages:
   artifacts:
     paths:
       - public
-  only:
-    - test1
