@@ -95,7 +95,7 @@ public class ExcursionsBooking {
         allPages.selectRandomDateFromCalendarExc();
 
         //Нажатие на Поиск
-        $("button.v-se222arch-button").click();
+        $("button.v-search-button").click();
         System.out.println("Поиск выполнен");
 
 

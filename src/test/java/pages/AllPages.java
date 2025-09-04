@@ -2,6 +2,7 @@ package pages;
 import com.codeborne.selenide.*;
 import io.qameta.allure.Attachment;
 import io.qameta.allure.Step;
+import org.junit.jupiter.api.Test;
 import org.openqa.selenium.By;
 import org.openqa.selenium.OutputType;
 import org.openqa.selenium.TakesScreenshot;
@@ -58,6 +59,7 @@ public class AllPages {
         $("div.theme-yellow-booking")
                 .shouldHave(visible, Duration.ofSeconds(10))
                 .click();
+        attachScreenshot("Бронирование");
     }
 
 
@@ -152,7 +154,7 @@ public class AllPages {
         $$("[data-v-7cc930c8].v-departure__elem").findBy(Condition.text("Турция")).click();
     } */
 
-
+    @Step("Выбор случайных дат в календаре экскурсии")
     public void selectRandomDateFromCalendarExc() {
         $$(".calendar__field")
                 .findBy(Condition.text("Дата экскурсии"))
@@ -164,6 +166,7 @@ public class AllPages {
         // $("[class=calendar-popup__arrow-right]").click();
         ElementsCollection dates = $$("div.calendar-popup span.calendar-popup__text");
         dates.get(new Random().nextInt(dates.size())).click();
+        attachScreenshot("Выбор случайных дат в календаре");
     }
 
     public void searchExcursions() {
@@ -212,6 +215,7 @@ public class AllPages {
 
 
     //Выбор Турция - Алания
+
     @Step("Поиск")
     public void searchHotelServices() {
         $$("div.v-departure__main").get(0).click();
@@ -225,6 +229,7 @@ public class AllPages {
         attachScreenshot("Поиск");
     }
 
+    @Step("Выбор случчайных дат в календаре")
     public void selectRandomDateFromCalendar() {
         $$(".calendar__field")
                 .findBy(Condition.text("Дата"))
@@ -236,6 +241,7 @@ public class AllPages {
         // $("[class=calendar-popup__arrow-right]").click();
         ElementsCollection dates = $$("div.calendar-popup span.calendar-popup__text");
         dates.get(new Random().nextInt(dates.size())).click();
+        attachScreenshot("Выбор случайных дат в календаре");
     }
 
 
@@ -243,7 +249,7 @@ public class AllPages {
         ElementsCollection hotelServiceCards = $$("button.excursion-card__content-btn");
         hotelServiceCards.get(new Random().nextInt(hotelServiceCards.size())).click();
     }
-
+    @Step("Выбор случайной карточки")
     public void chooseRandomResultCard2() {
         ElementsCollection hotelServiceCards = $$("button.excursion-card__content-btn")
                 .shouldBe(CollectionCondition.sizeGreaterThan(0), Duration.ofSeconds(10));
@@ -251,6 +257,7 @@ public class AllPages {
         int randomIndex = new Random().nextInt(hotelServiceCards.size());
         hotelServiceCards.get(randomIndex).click();
         System.out.println("Клик по случайной карточке #" + randomIndex);
+        attachScreenshot("Выбор случайной карточки");
     }
 
 
@@ -278,7 +285,7 @@ public class AllPages {
         }
     }
 
-
+    @Step("Выбору случайной даты в календаре")
     public void selectFirstAvailableDateFromCardCalendar() {
         $("div[searchaffiliation=tourSearch]").click();
         $$("div.calendar-popup__cell-case")
@@ -328,7 +335,7 @@ public class AllPages {
 
     // Услуги в Аэропорту
 
-
+@Step("Выбор случайной даты в календаре")
     public void selectRandomDateFromCalendarAirport() {
         $$(".calendar__field")
                 .findBy(Condition.text("Даты поездки"))
@@ -340,6 +347,7 @@ public class AllPages {
         // $("[class=calendar-popup__arrow-right]").click();
         ElementsCollection dates = $$("div.calendar-popup span.calendar-popup__text");
         dates.get(new Random().nextInt(dates.size())).click();
+        attachScreenshot("Выбор случайной даты в календаре");
     }
 
     public void chooseRandomResultCard3() {
@@ -395,7 +403,7 @@ public class AllPages {
             e.printStackTrace();
         }
     }
-
+    @Step("Заполнение данных туриста")
     public void addToristinfoCertificates() {
         $("#lastName").shouldBe(Condition.visible, Duration.ofSeconds(5)).setValue("АвтоИванов");
         sleep(1000);
@@ -406,6 +414,7 @@ public class AllPages {
         $("#lastName").shouldBe(Condition.visible, Duration.ofSeconds(5)).setValue("АвтоИванов");
         $(byText("Номер документа")).parent().$("input").setValue("124416");
         $(byText("Cерия документа")).parent().$("input").setValue("1234");
+        attachScreenshot("Заполнение данных туриста");
     }
 
     public void bookingCertificates() {
