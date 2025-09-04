@@ -208,6 +208,7 @@ public class AllPages {
 
 
     //Выбор Турция - Алания
+    @Step("Поиск")
     public void searchHotelServices() {
         $$("div.v-departure__main").get(0).click();
         $$("div.v-departure__body .v-departure__elem").findBy(Condition.text("Турция")).click();

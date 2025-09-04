@@ -72,6 +72,7 @@ public class ExcursionsBooking {
         System.out.println("Слип 7");
 sleep(500);
 
+
         allPages.searchHotelServices();
 
 
