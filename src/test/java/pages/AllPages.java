@@ -26,14 +26,17 @@ public class AllPages {
 
     //Общие
 
+    @Step("Авторизация в корзине")
     public void authInBag() {
         $("div.v-btn-yellow").shouldHave(Condition.text("Войти или зарегистрироваться")).click();
         $("[type=email]").setValue("testfsJavaTest@yandex.ru"); // Вводим логин
         $("[type=password]").setValue("Abonent13!");
         $("[type=submit]").click();
+
+        attachScreenshot("Авторизация в корзине");
     }
 
-
+    @Step("Заполнение данных туриста")
     public void addTorristInfo() {
         $("input[id=place][name=place]").shouldBe(visible).setValue("Автотесты улица");
         sleep(1000);
@@ -46,9 +49,11 @@ public class AllPages {
         $("#lastName").shouldBe(visible, Duration.ofSeconds(5)).setValue("АвтоИванов");
         $(byText("Номер документа")).parent().$("input").setValue("124416");
         $(byText("Cерия документа")).parent().$("input").setValue("1234");
+
+        attachScreenshot("Заполнение данных туриста");
     }
 
-
+    @Step("Бронирование")
     public void booking() {
         $("div.theme-yellow-booking")
                 .shouldHave(visible, Duration.ofSeconds(10))
