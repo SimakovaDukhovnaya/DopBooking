@@ -17,7 +17,7 @@ import static com.codeborne.selenide.WebDriverRunner.getWebDriver;
 
 public class ExcursionsBooking {
 
-   @BeforeAll
+    @BeforeAll
     public static void setup() {
         ChromeOptions options = new ChromeOptions();
 
@@ -75,11 +75,10 @@ public class ExcursionsBooking {
         refresh();
         System.out.println("Рефреш");
         System.out.println("Слип 7");
-sleep(500);
+        sleep(500);
 
 
         allPages.searchHotelServices();
-
 
 
         System.out.println("Страна отправления/город прибытия выбраны");
@@ -102,9 +101,8 @@ sleep(500);
         System.out.println("Случайная карточка из выдачи раскрыта");
         allPages.closeBanner();
 
-sleep(2000);
+        sleep(2000);
         allPages.closeBanner();
-
 
 
         allPages.selectFirstAvailableDateFromCardCalendar();
@@ -123,12 +121,13 @@ sleep(2000);
         allPages.addTorristInfo();
         System.out.println("Данные по туристам заполнены");
 
-   //     allPages.booking();
-     //   allPages.telegramSend();
+        allPages.booking();
+        allPages.telegramSend();
     }
 
- //   @Attachment(value = "{name}", type = "image/png")
-   // public byte[] attachScreenshot(String name) {
-     //   return ((TakesScreenshot) getWebDriver()).getScreenshotAs(OutputType.BYTES);
+    @Attachment(value = "{name}", type = "image/png")
+    public byte[] attachScreenshot(String name) {
+        return ((TakesScreenshot) getWebDriver()).getScreenshotAs(OutputType.BYTES);
 
+    }
 }
