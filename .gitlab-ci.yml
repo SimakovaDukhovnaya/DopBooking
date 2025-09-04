@@ -1,6 +1,7 @@
 workflow:
   rules:
-    - when: manual   # 🔹 весь пайплайн запускается только вручную
+    - if: $CI_PIPELINE_SOURCE == "web"   # запуск только вручную через кнопку "Run pipeline"
+    - when: never                        # всё остальное блокируем
 
 stages:
   - test
