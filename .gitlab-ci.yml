@@ -1,11 +1,10 @@
-image: selenium/standalone-chrome:latest
-
 stages:
   - test
   - report
 
 test-job:
   stage: test
+  image: selenium/standalone-chrome:latest
   script:
     - ./gradlew clean test --tests "ExcursionsBooking"
   artifacts:
@@ -17,13 +16,11 @@ test-job:
 
 allure-report:
   stage: report
-  image: openjdk:21-jdk
+  image: allure/allure:2.24.0
   dependencies:
     - test-job
-  before_script:
-    - apt-get update && apt-get install -y xargs
   script:
-    - ./gradlew allureReport
+    - allure generate build/allure-results --clean -o build/reports/allure-report
   artifacts:
     when: always
     paths:
