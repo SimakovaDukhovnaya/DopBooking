@@ -3,9 +3,11 @@ stages:
   - report
   - pages
 
+# -----------------------------
+# 1. Запуск тестов вручную
+# -----------------------------
 test-job:
   stage: test
-  when: manual     # <-- кнопка для старта пайплайна
   image: selenium/standalone-chrome:latest
   script:
     - ./gradlew clean test --tests "ExcursionsBooking"
@@ -16,7 +18,13 @@ test-job:
     when: always
     paths:
       - build/allure-results
+  rules:
+    - when: manual   # запуск только вручную
+      allow_failure: false
 
+# -----------------------------
+# 2. Генерация Allure отчёта (автоматически после тестов)
+# -----------------------------
 allure-report:
   stage: report
   image: frankescobar/allure-docker-service:latest
@@ -28,7 +36,11 @@ allure-report:
     when: always
     paths:
       - build/reports/allure-report
+  needs: ["test-job"]
 
+# -----------------------------
+# 3. Публикация отчёта в GitLab Pages (автоматически после репорта)
+# -----------------------------
 pages:
   stage: pages
   script:
@@ -37,3 +49,6 @@ pages:
   artifacts:
     paths:
       - public
+  needs: ["allure-report"]
+  only:
+    - test1
