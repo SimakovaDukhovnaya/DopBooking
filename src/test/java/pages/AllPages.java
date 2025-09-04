@@ -217,6 +217,7 @@ public class AllPages {
                 .findBy(Condition.text("Анталья"))
                 .shouldBe(visible)
                 .click();
+        attachScreenshot("Поиск");
     }
 
     public void selectRandomDateFromCalendar() {

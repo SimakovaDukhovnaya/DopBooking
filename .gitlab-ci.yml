@@ -2,6 +2,7 @@ image: selenium/standalone-chrome:latest
 
 stages:
   - test
+  - report
 
 test-job:
   stage: test
@@ -13,3 +14,17 @@ test-job:
       - build/reports/tests/test
       - build/allure-results
   when: always
+
+allure-report:
+  stage: report
+  image: openjdk:21-jdk
+  dependencies:
+    - test-job
+  script:
+    - ./gradlew allureReport
+  artifacts:
+    when: always
+    paths:
+      - build/reports/allure-report
+  only:
+    - branches
