@@ -1,6 +1,7 @@
 import com.codeborne.selenide.*;
-import io.qameta.allure.Attachment;
+import io.qameta.allure.*;
 import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.openqa.selenium.OutputType;
 import org.openqa.selenium.TakesScreenshot;
@@ -43,6 +44,10 @@ public class ExcursionsBooking {
     }
 
     @Test
+    @Story("Бронирование экскурсий с авторизацией в корзине")
+    @Owner("Pavel Yatmanov")
+    @Severity(SeverityLevel.CRITICAL)
+    @DisplayName("Бронирование экскурсий с авторизацией в корзине")
     void excursionsBooking() {
 
     /*    Configuration.browser = "chrome";
