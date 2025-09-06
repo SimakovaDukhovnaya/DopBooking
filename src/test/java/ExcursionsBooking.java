@@ -19,7 +19,7 @@ import static com.codeborne.selenide.WebDriverRunner.getWebDriver;
 
 public class ExcursionsBooking {
 
-    @BeforeAll
+  /*  @BeforeAll
     public static void setup() {
         ChromeOptions options = new ChromeOptions();
 
@@ -43,14 +43,14 @@ public class ExcursionsBooking {
         Configuration.browserSize = "1920x1080";
 
         // автоматические вложения в Allure при падениях
-        SelenideLogger.addListener("AllureSelenide",
-                new AllureSelenide()
-                        .screenshots(true)
-                        .savePageSource(true));
+    //    SelenideLogger.addListener("AllureSelenide",
+      //          new AllureSelenide()
+        //                .screenshots(true)
+          //              .savePageSource(true));
 
         //   Configuration.headless = false;
     }
-
+*/
     @Test
     @Story("Бронирование экскурсий с авторизацией в корзине")
     @Owner("Pavel Yatmanov")
@@ -58,12 +58,12 @@ public class ExcursionsBooking {
     @DisplayName("Бронирование экскурсий с авторизацией в корзине")
     void excursionsBooking() {
 
-    /*    Configuration.browser = "chrome";
+       Configuration.browser = "chrome";
         Configuration.pageLoadStrategy = "eager";
         Configuration.browserSize = "1920x1080";
         Configuration.holdBrowserOpen = true;
 
-     */
+
 
 
         Selenide.open("https://fstravel.com/searchexcursions");

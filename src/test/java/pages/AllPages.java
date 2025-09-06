@@ -229,6 +229,40 @@ public class AllPages {
         attachScreenshot("Поиск");
     }
 
+
+
+
+    @Step("Поиск")
+    public void searchYachtServices() {
+        $$("div.v-departure__main").get(0).click();
+        $$("div.v-departure__body .v-departure__elem").findBy(Condition.text("Египет")).click();
+        sleep(3000);
+        $$("div.v-departure__main").get(1).click();
+        $$("div.v-departure__body .v-departure__elem")
+                .findBy(Condition.text("Хургада"))
+                .shouldBe(visible)
+                .click();
+        attachScreenshot("Поиск");
+    }
+
+
+
+         @Step("Поиск Яхт")
+        public void searchYacht () {
+            $$("div.v-departure__main").get(0).click();
+            $$("div.v-departure__body .v-departure__elem").findBy(Condition.text("Египет")).click();
+            sleep(3000);
+            $$("div.v-departure__main").get(1).click();
+            $$("div.v-departure__body .v-departure__elem")
+                    .findBy(Condition.text("Анталья"))
+                    .shouldBe(visible)
+                    .click();
+            attachScreenshot("Поиск");
+
+    }
+
+
+
     @Step("Выбор случчайных дат в календаре")
     public void selectRandomDateFromCalendar() {
         $$(".calendar__field")
@@ -237,11 +271,33 @@ public class AllPages {
                 .shouldBe(visible, Duration.ofSeconds(10)).click();
         System.out.println("Календарь открыт");
         $("[class=calendar-popup__arrow-right]").click();
-        $("[class=calendar-popup__arrow-right]").click();
+      //  $("[class=calendar-popup__arrow-right]").click();
         // $("[class=calendar-popup__arrow-right]").click();
         ElementsCollection dates = $$("div.calendar-popup span.calendar-popup__text");
         dates.get(new Random().nextInt(dates.size())).click();
         attachScreenshot("Выбор случайных дат в календаре");
+    }
+
+
+
+    @Step("Выбор случчайных дат в календаре")
+    public void selectRandomDateFromCalendarYacht() {
+        $$(".calendar__field")
+                .findBy(Condition.text("Дата"))
+                .$(".calendar__field-button")
+                .shouldBe(visible, Duration.ofSeconds(10)).click();
+        System.out.println("Календарь открыт");
+        $$("span.calendar-popup__text").findBy(Condition.text("31")).click();
+
+    }
+
+
+
+    @Step("Выбор случайной даты в календаре Яхты")
+    public void selectDateFromCalendarYacht() {
+$("div[.calendar__field-dates]").click();
+        attachScreenshot("Выбор случайной даты в календаре");
+
     }
 
 

@@ -15,6 +15,7 @@ test-job:
     - ./gradlew test --tests "HotelServicesBooking" || true
     - ./gradlew test --tests "CertificatesBooking" || true
     - ./gradlew test --tests "AirportServiceBooking" || true
+    - ./gradlew test --tests "YachtBooking" || true
   artifacts:
     when: always
     paths:
