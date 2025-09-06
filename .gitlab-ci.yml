@@ -6,7 +6,7 @@ stages:
 # -----------------------------
 # 1. Запуск тестов вручную
 # -----------------------------
-test-job:
+DopsBooking:
   stage: test
   image: selenium/standalone-chrome:latest
   script:
