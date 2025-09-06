@@ -31,14 +31,14 @@ allure-report:
   stage: report
   image: frankescobar/allure-docker-service:latest
   dependencies:
-    - test-job
+    - DopsBooking
   script:
     - allure generate build/allure-results --clean -o build/reports/allure-report
   artifacts:
     when: always
     paths:
       - build/reports/allure-report
-  needs: ["test-job"]
+  needs: ["DopsBooking"]
 
 # -----------------------------
 # 3. Публикация отчёта в GitLab Pages
