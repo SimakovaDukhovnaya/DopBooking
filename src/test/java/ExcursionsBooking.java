@@ -19,7 +19,7 @@ import static com.codeborne.selenide.WebDriverRunner.getWebDriver;
 
 public class ExcursionsBooking {
 
-  /*  @BeforeAll
+   @BeforeAll
     public static void setup() {
         ChromeOptions options = new ChromeOptions();
 
@@ -50,7 +50,7 @@ public class ExcursionsBooking {
 
         //   Configuration.headless = false;
     }
-*/
+
     @Test
     @Story("Бронирование экскурсий с авторизацией в корзине")
     @Owner("Pavel Yatmanov")
@@ -58,10 +58,10 @@ public class ExcursionsBooking {
     @DisplayName("Бронирование экскурсий с авторизацией в корзине")
     void excursionsBooking() {
 
-       Configuration.browser = "chrome";
+    /*   Configuration.browser = "chrome";
         Configuration.pageLoadStrategy = "eager";
         Configuration.browserSize = "1920x1080";
-        Configuration.holdBrowserOpen = true;
+        Configuration.holdBrowserOpen = true; */
 
 
 
