@@ -39,7 +39,7 @@ public class AllPages {
 
     @Step("Заполнение данных туриста")
     public void addTorristInfo() {
-        $("input[id=place][name=place]").shouldBe(visible).setValue("Автотесты улица");
+        $("input[id=place][name=place]").shouldBe(visible).setValue("на ОТМЕНУ Автотесты улица");
         sleep(1000);
         $("#lastName").shouldBe(visible, Duration.ofSeconds(5)).setValue("АвтоИванов");
         sleep(1000);

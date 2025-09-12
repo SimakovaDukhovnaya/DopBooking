@@ -135,19 +135,19 @@ sleep(2000);
 
         sleep(6000);
 
-     //   allPages.bookingCertificates();
-      //  sleep(2000); //23
+        allPages.bookingCertificates();
+        sleep(2000); //23
 
 
 
-       // allPages.telegramSendCertificates();
+        allPages.telegramSendCertificates();
 
     }
 
-   // @Attachment(value = "{name}", type = "image/png")
-   // public byte[] attachScreenshot(String name) {
-    //    return ((TakesScreenshot) getWebDriver()).getScreenshotAs(OutputType.BYTES);
-   // }
+    @Attachment(value = "{name}", type = "image/png")
+    public byte[] attachScreenshot(String name) {
+        return ((TakesScreenshot) getWebDriver()).getScreenshotAs(OutputType.BYTES);
+    }
 }
 
 
