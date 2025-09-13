@@ -351,34 +351,18 @@ $("div[.calendar__field-dates]").click();
         $("button[class=excursion-modal-main__buttons-btn]").click();
     }
 
-    public void telegramSend() {
+    public void telegramSend(String logicalTestName) {
         String bookingText = $("h4.bookingPay__header-text")
-                .shouldBe(exist, Duration.ofSeconds(20))
-                .shouldBe(visible, Duration.ofSeconds(10))
+                .shouldBe(Condition.exist, Duration.ofSeconds(20))
+                .shouldBe(Condition.visible, Duration.ofSeconds(10))
                 .getText();
         String bookingNumber = bookingText.replaceAll("\\D+", "");
         System.out.println("Номер бронирования: " + bookingNumber);
 
-        String message = """
-                Бронирование услуги выполнено успешно!
-                1. Параметры поиска выставлены.
-                2. Карточка услуги из выдачи раскрыта.
-                3. Даты в карточке услугм выбраны.
-                4. Услуга добавлена в корзину.
-                5. Переключение на новую вкладку выполнено.
-                6. Авторизация в корзине выполнена.
-                7. Данные о туристах заполнены.
-                8. Номер бронирования: %s
-                """.formatted(bookingNumber);
+        // Записываем в файл вместо отправки в телеграм
+        utils.BookingAggregator.append(logicalTestName, bookingNumber);
+    }
 
-        try {
-            File screenshotFile = Screenshots.takeScreenShotAsFile();
-            byte[] screenshot = Files.readAllBytes(screenshotFile.toPath());
-            TelegramBotSender.sendMessageWithScreenshot(message, screenshot);
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
-    } // ← вот тут закрываем метод telegramSend()
 
     public void debugBanners() {
         System.out.println("=== Проверяем наличие баннеров ===");

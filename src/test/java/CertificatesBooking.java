@@ -140,7 +140,7 @@ sleep(2000);
 
 
 
-        allPages.telegramSendCertificates();
+        allPages.telegramSend("✅ Бронирование Сертификата выполнено успешно, номер бронирования: ");
 
     }
 

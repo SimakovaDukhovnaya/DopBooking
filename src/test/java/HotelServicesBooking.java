@@ -127,7 +127,7 @@ allPages.closeBanner();
         System.out.println("Данные по туристам заполнены");
 
         allPages.booking();
-        allPages.telegramSend();
+        allPages.telegramSend("✅ Бронирование Услуги в Отели выполнено успешно, номер бронирования: ");
     }
 
     @Attachment(value = "{name}", type = "image/png")

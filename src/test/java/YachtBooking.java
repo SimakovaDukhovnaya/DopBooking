@@ -124,7 +124,7 @@ public class YachtBooking {
         System.out.println("Данные по туристам заполнены");
 
               allPages.booking();
-            allPages.telegramSend();
+            allPages.telegramSend("✅ Бронирование Яхт выполнено успешно, номер бронирования: ");
     }
 
      @Attachment(value = "{name}", type = "image/png")

@@ -5,6 +5,7 @@ import io.qameta.allure.selenide.AllureSelenide;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
 import org.openqa.selenium.OutputType;
 import org.openqa.selenium.TakesScreenshot;
 import org.openqa.selenium.chrome.ChromeOptions;
@@ -16,7 +17,7 @@ import static com.codeborne.selenide.Selenide.*;
 import static com.codeborne.selenide.Selectors.byText;
 import static com.codeborne.selenide.WebDriverRunner.getWebDriver;
 
-
+@ExtendWith(utils.BookingTestWatcher.class)
 public class ExcursionsBooking {
 
    @BeforeAll
@@ -130,7 +131,7 @@ public class ExcursionsBooking {
         System.out.println("Данные по туристам заполнены");
 
         allPages.booking();
-        allPages.telegramSend();
+        allPages.telegramSend("✅ Бронирование Экскурсий выполнено успешно, номер бронирования: ");
     }
 
     @Attachment(value = "{name}", type = "image/png")
