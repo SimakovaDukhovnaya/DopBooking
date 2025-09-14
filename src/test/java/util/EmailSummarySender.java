@@ -8,6 +8,7 @@ import java.util.List;
 import java.util.Properties;
 
 public class EmailSummarySender {
+
     private final String username; // твой email
     private final String password; // пароль приложения
     private final String recipient; // кому отправляем
