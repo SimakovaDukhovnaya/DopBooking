@@ -12,7 +12,7 @@ DopsBooking:
   script:
     # clean один раз перед первым тестом
     - ./gradlew clean test --tests "InitBookingTests" || true
-    - ./gradlew test --tests "HotelServicecBooking" || true
+    - ./gradlew test --tests "HotelServicesBooking" || true
     - ./gradlew test --tests "BookingSummarySender" || true
     - ./gradlew test --testsBookingSummaryEmailTest
   artifacts:
