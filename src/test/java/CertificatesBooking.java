@@ -26,7 +26,7 @@ import static com.codeborne.selenide.WebDriverRunner.getWebDriver;
 
 public class CertificatesBooking {
 
-    @BeforeAll
+   @BeforeAll
     public static void setup() {
         ChromeOptions options = new ChromeOptions();
 
@@ -64,11 +64,11 @@ public class CertificatesBooking {
     @DisplayName("Бронирование Сертификатов с авторизацией в корзине")
     public void certificatesBooking() {
 
-      /*  Configuration.browser = "chrome";
+   /*     Configuration.browser = "chrome";
         Configuration.pageLoadStrategy = "eager";
         Configuration.browserSize = "1920x1080";
-        Configuration.holdBrowserOpen = true;
-*/
+        Configuration.holdBrowserOpen = true; */
+
         open("https://fstravel.com/certificates");
         System.out.println("Страница открыта");
         sleep(5000);
@@ -136,7 +136,7 @@ sleep(2000);
         sleep(6000);
 
         allPages.bookingCertificates();
-        sleep(5000); //23
+        sleep(3000); //23
 
 
 
