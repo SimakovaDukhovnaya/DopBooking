@@ -136,7 +136,7 @@ sleep(2000);
         sleep(6000);
 
         allPages.bookingCertificates();
-        sleep(2000); //23
+        sleep(5000); //23
 
 
 

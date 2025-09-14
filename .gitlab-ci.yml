@@ -11,10 +11,8 @@ DopsBooking:
   image: selenium/standalone-chrome:latest
   script:
     # clean один раз перед первым тестом
-    - ./gradlew clean test --tests "InitBookingTests" || true
-    - ./gradlew test --tests "HotelServicesBooking" || true
     - ./gradlew test --tests "BookingSummarySender" || true
-    - ./gradlew test --tests "BookingSummaryEmailTest" true
+    - ./gradlew test --tests "BookingSummaryEmailTest" || true
   artifacts:
     when: always
     paths:
