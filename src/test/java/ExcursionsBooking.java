@@ -66,7 +66,7 @@ public class ExcursionsBooking {
 
 
 
-
+        utils.StepLogger.setStep("Открытие страницы");
         Selenide.open("https://fstravel.com/searchexcursions");
         AllPages allPages = new AllPages();
 
@@ -87,15 +87,14 @@ public class ExcursionsBooking {
         sleep(500);
 
 
+        utils.StepLogger.setStep("Выбор Страна/город");
         allPages.searchHotelServices();
-
-
         System.out.println("Страна отправления/город прибытия выбраны");
 
-
+        utils.StepLogger.setStep("Выбор дат в календаре");
         allPages.selectRandomDateFromCalendarExc();
 
-        //Нажатие на Поиск
+        utils.StepLogger.setStep("Выполнение поиска");
         $("button.v-search-button").click();
         System.out.println("Поиск выполнен");
 
@@ -106,6 +105,8 @@ public class ExcursionsBooking {
         sleep(1000);
         allPages.closeBannerVarvara2();
         allPages.closeBanner();
+
+        utils.StepLogger.setStep("Открытие карточки из выдачи");
         allPages.chooseRandomResultCard2();
         System.out.println("Случайная карточка из выдачи раскрыта");
         allPages.closeBanner();
@@ -113,7 +114,7 @@ public class ExcursionsBooking {
         sleep(2000);
         allPages.closeBanner();
 
-
+        utils.StepLogger.setStep("Выбор даты из карточки");
         allPages.selectFirstAvailableDateFromCardCalendar();
         System.out.println("Первая доступаня дата из карточки календаря выбрана");
         allPages.closeBanner();
@@ -124,12 +125,16 @@ public class ExcursionsBooking {
         allPages.closeBanner();
         sleep(1000);
         allPages.closeBanner();
+
+        utils.StepLogger.setStep("Авторизация в корзине");
         allPages.authInBag();
         System.out.println("Авторизация в корзине выполнена");
 
+        utils.StepLogger.setStep("Заполнение данных о туристах");
         allPages.addTorristInfo();
         System.out.println("Данные по туристам заполнены");
 
+        utils.StepLogger.setStep("Бронирование");
         allPages.booking();
         allPages.telegramSend("✅ Бронирование Экскурсий выполнено успешно, номер бронирования: ");
     }

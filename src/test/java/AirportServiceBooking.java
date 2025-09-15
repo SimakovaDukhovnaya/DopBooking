@@ -68,7 +68,7 @@ public class AirportServiceBooking {
 
 */
 
-        utils.StepLogger.setStep("Открытие страницы бронирования");
+        utils.StepLogger.setStep("Открытие страницы");
         Selenide.open("https://fstravel.com/searchairportservices");
         AllPages allPages = new AllPages();
 
@@ -85,16 +85,16 @@ public class AirportServiceBooking {
         allPages.closeBanner();
 
 
-        utils.StepLogger.setStep("Выполнение поиска");
+        utils.StepLogger.setStep("Выбор Страна/город");
         allPages.searchHotelServices();
-
         System.out.println("Страна отправления/город прибытия выбраны");
+
 
         utils.StepLogger.setStep("Выбор дат в календаре");
         allPages.selectRandomDateFromCalendarAirport();
 
         utils.StepLogger.setStep("Выполнение поиска");
-        $("button.v-se222arch-button").click(); //
+        $("button.v-search-button").click(); //
         System.out.println("Поиск выполнен");
 
 
@@ -108,7 +108,7 @@ public class AirportServiceBooking {
 
 
 
-        utils.StepLogger.setStep("Выбор случайной карточки из выдачи");
+        utils.StepLogger.setStep("Открытие карточки из выдачи");
         allPages.chooseRandomResultCard2();
         System.out.println("Случайная карточка из выдачи раскрыта");
 
@@ -123,13 +123,19 @@ public class AirportServiceBooking {
         allPages.closeBanner();
         sleep(1000);
         allPages.closeBanner();
+
+
+        utils.StepLogger.setStep("Авторизация в корзине");
         allPages.authInBag();
         System.out.println("Авторизация в корзине выполнена");
 
+
+        utils.StepLogger.setStep("Заполнение данных о туристах");
         allPages.addTorristInfo();
         System.out.println("Данные по туристам заполнены");
 
 
+        utils.StepLogger.setStep("Бронирование");
         allPages.booking();
         allPages.telegramSend("✅ Бронирование Услуг в аэропорту выполнено успешно, номер бронирования: ");
     }

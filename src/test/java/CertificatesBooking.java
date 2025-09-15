@@ -2,6 +2,7 @@ import com.codeborne.selenide.*;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
 import org.openqa.selenium.OutputType;
 import org.openqa.selenium.TakesScreenshot;
 import org.openqa.selenium.chrome.ChromeOptions;
@@ -23,10 +24,10 @@ import static com.codeborne.selenide.Selenide.*;
 import static com.codeborne.selenide.Selectors.byText;
 import static com.codeborne.selenide.WebDriverRunner.getWebDriver;
 
-
+@ExtendWith(utils.BookingTestWatcher.class)
 public class CertificatesBooking {
 
-   @BeforeAll
+  @BeforeAll
     public static void setup() {
         ChromeOptions options = new ChromeOptions();
 
@@ -64,11 +65,13 @@ public class CertificatesBooking {
     @DisplayName("Бронирование Сертификатов с авторизацией в корзине")
     public void certificatesBooking() {
 
-   /*     Configuration.browser = "chrome";
+    /*  Configuration.browser = "chrome";
         Configuration.pageLoadStrategy = "eager";
         Configuration.browserSize = "1920x1080";
         Configuration.holdBrowserOpen = true; */
 
+
+        utils.StepLogger.setStep("Открытие страницы");
         open("https://fstravel.com/certificates");
         System.out.println("Страница открыта");
         sleep(5000);
@@ -97,14 +100,13 @@ public class CertificatesBooking {
 
         allPages.closingBanner();
 
-
+        utils.StepLogger.setStep("Выбор суммы сертификата");
         $(".v-icon-chevron-down-bold").shouldBe(Condition.visible, Duration.ofSeconds(10)).click();
-
         sleep(7000);
-
         allPages.closingBanner();
         System.out.println("Сумма сертификата выбрана");
 
+        utils.StepLogger.setStep("Заполнение данных Отправителя/получателя");
         $$("input#name.form__field").get(0).setValue("имяТуриста");
         $$("input#name.form__field").get(1).setValue("фамилияТуриста");
         $$("input.vti__input").get(0).setValue("7900123456");
@@ -114,27 +116,36 @@ public class CertificatesBooking {
         $(byText("Добавить в корзину")).click();
         System.out.println("Данные Отправителя/Получателя заполнены");
 
+
+
         switchTo().window(1);
         System.out.println("Переход на новую вкладку выполнен");
         sleep(5000);
+
+        utils.StepLogger.setStep("Авторизация в корзине");
         allPages.authInBag();
         System.out.println("Авторизация выполнена");
 
+
+        utils.StepLogger.setStep("Заполнение данных о туристе");
         allPages.addToristinfoCertificates();
         System.out.println("Данные по туристу в корзине заполнены");
 
         refresh();
         sleep(2000);
+
         allPages.addToristinfoCertificates();
-refresh();
-sleep(2000);
-        allPages.addToristinfoCertificates();
-sleep(2000);
+//refresh();
+//sleep(2000);
+  //      allPages.addToristinfoCertificates();
+//sleep(2000);
         allPages.addToristinfoCertificates();
 
 
-        sleep(6000);
+      //  sleep(4000);
 
+
+        utils.StepLogger.setStep("Бронирование");
         allPages.bookingCertificates();
         sleep(3000); //23
 

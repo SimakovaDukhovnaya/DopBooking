@@ -5,6 +5,7 @@ import io.qameta.allure.selenide.AllureSelenide;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
 import org.openqa.selenium.OutputType;
 import org.openqa.selenium.TakesScreenshot;
 import org.openqa.selenium.chrome.ChromeOptions;
@@ -17,6 +18,7 @@ import static com.codeborne.selenide.Selectors.byText;
 import static com.codeborne.selenide.WebDriverRunner.getWebDriver;
 
 
+@ExtendWith(utils.BookingTestWatcher.class)
 public class YachtBooking {
 
      @BeforeAll
@@ -63,7 +65,7 @@ public class YachtBooking {
         Configuration.browserSize = "1920x1080";
         Configuration.holdBrowserOpen = true;
 
-
+        utils.StepLogger.setStep("Открытие страницы");
         Selenide.open("https://fstravel.com/searchyachtrent");
         AllPages allPages = new AllPages();
 
@@ -84,13 +86,16 @@ public class YachtBooking {
         sleep(500);
 
 
+        utils.StepLogger.setStep("Выбор Страна/город");
         allPages.searchYachtServices();
-
         System.out.println("Страна отправления/город прибытия выбраны");
 
-
+        utils.StepLogger.setStep("Выбор дат в календаре");
         allPages.selectRandomDateFromCalendarYacht();
 
+
+
+        utils.StepLogger.setStep("Выполнение поиска");
         $("button.v-search-button").click();
         System.out.println("Поиск выполнен");
 
@@ -105,9 +110,12 @@ public class YachtBooking {
         allPages.closeBanner();
 
 
+        utils.StepLogger.setStep("Открытие карточки из выдачи");
         allPages.chooseRandomResultCard2();
         System.out.println("Случайная карточка из выдачи раскрыта");
 
+
+        utils.StepLogger.setStep("Выбор даты из карточки");
         allPages.selectFirstAvailableDateFromCardCalendar();
         System.out.println("Первая доступаня дата из карточки календаря выбрана");
 
@@ -117,13 +125,19 @@ public class YachtBooking {
         allPages.closeBanner();
         sleep(1000);
         allPages.closeBanner();
+
+        utils.StepLogger.setStep("Авторизация в корзине");
         allPages.authInBag();
         System.out.println("Авторизация в корзине выполнена");
 
+
+        utils.StepLogger.setStep("Заполнение данных о туристах");
         allPages.addTorristInfo();
         System.out.println("Данные по туристам заполнены");
 
-              allPages.booking();
+
+        utils.StepLogger.setStep("Бронирование");
+        allPages.booking();
             allPages.telegramSend("✅ Бронирование Яхт выполнено успешно, номер бронирования: ");
     }
 

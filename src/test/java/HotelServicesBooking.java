@@ -2,6 +2,7 @@ import com.codeborne.selenide.*;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
 import org.openqa.selenium.OutputType;
 import org.openqa.selenium.TakesScreenshot;
 import org.openqa.selenium.chrome.ChromeOptions;
@@ -23,7 +24,7 @@ import static com.codeborne.selenide.Selenide.*;
 import static com.codeborne.selenide.Selectors.byText;
 import static com.codeborne.selenide.WebDriverRunner.getWebDriver;
 
-
+@ExtendWith(utils.BookingTestWatcher.class)
 public class HotelServicesBooking {
 
   @BeforeAll
@@ -67,6 +68,7 @@ public class HotelServicesBooking {
         System.out.println("Страница открыта");
         AllPages allPages = new AllPages();
 */
+
         Selenide.open("https://fstravel.com/searchhotelservices");
         AllPages allPages = new AllPages();
 

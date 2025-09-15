@@ -14,6 +14,9 @@ DopsBooking:
     - ./gradlew clean test --tests "InitBookingTests" || true
     - ./gradlew test --tests "ExcursionsBooking" || true
     - ./gradlew test --tests "AirportServiceBooking" || true
+    - ./gradlew test --tests "YachtBooking" || true
+    - ./gradlew test --tests "CertificatesBooking" || true
+    - ./gradlew test --tests "HotelServicesBooking" || true
     - ./gradlew test --tests "BookingSummarySender" || true
     - ./gradlew test --tests "BookingSummaryEmailTest" || true
   artifacts:

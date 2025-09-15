@@ -10,7 +10,7 @@ import java.util.Properties;
 public class EmailSummarySender {
 
     private final String username; // твой email
-    private final String password; // пароль приложения
+    private final String password; // пароль (app-password или обычный)
     private final String recipient; // кому отправляем
 
     public EmailSummarySender(String username, String password, String recipient) {
@@ -23,25 +23,26 @@ public class EmailSummarySender {
         try {
             List<String> lines = Files.readAllLines(summaryFile);
             String text = String.join("\n", lines);
-
             if (text.isBlank()) {
                 text = "Все тесты выполнены успешно ✅ (summary.txt пустой)";
             }
-
             sendEmail("Booking Test Summary", text);
-
         } catch (Exception e) {
             e.printStackTrace();
         }
     }
 
+    // <-- здесь меняем только props (оставляем сигнатуру метода)
     private void sendEmail(String subject, String text) {
         Properties props = new Properties();
         props.put("mail.smtp.auth", "true");
-        props.put("mail.smtp.host", "smtp.yandex.ru");
-        props.put("mail.smtp.port", "465");
-        props.put("mail.smtp.ssl.enable", "true");
-        props.put("mail.smtp.socketFactory.class", "javax.net.ssl.SSLSocketFactory");
+        props.put("mail.smtp.starttls.enable", "true");       // STARTTLS
+        props.put("mail.smtp.starttls.required", "true");     // опционально, жёсткая проверка
+        props.put("mail.smtp.host", "webmail.fstravel.com");  // корпоративный SMTP
+        props.put("mail.smtp.port", "587");                   // порт STARTTLS
+        props.put("mail.smtp.ssl.trust", "webmail.fstravel.com"); // доверять сертификату
+        props.put("mail.smtp.connectiontimeout", "10000");
+        props.put("mail.smtp.timeout", "10000");
 
         Session session = Session.getInstance(props, new Authenticator() {
             @Override
@@ -58,8 +59,7 @@ public class EmailSummarySender {
             message.setText(text);
 
             Transport.send(message);
-            System.out.println("📧 Email sent successfully via Yandex!");
-
+            System.out.println("📧 Email sent successfully via corporate SMTP (STARTTLS)!");
         } catch (MessagingException e) {
             e.printStackTrace();
         }
