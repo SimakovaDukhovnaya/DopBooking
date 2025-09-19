@@ -1,0 +1,43 @@
+plugins {
+    id 'java'
+    id 'io.qameta.allure' version '2.11.2'
+}
+
+group = 'org.example'
+version = '1.0-SNAPSHOT'
+
+repositories {
+    mavenCentral()
+    gradlePluginPortal()
+}
+
+// Включаем toolchain для Java 21
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(21)
+        // vendor можно опустить или указать строкой "any"
+        // vendor = "any"
+    }
+}
+
+dependencies {
+    testImplementation 'com.codeborne:selenide:6.19.1'
+    testImplementation 'org.junit.jupiter:junit-jupiter:5.10.2'
+    testImplementation 'io.qameta.allure:allure-junit5:2.24.0'
+    testImplementation 'io.qameta.allure:allure-selenide:2.24.0'
+    implementation 'org.apache.httpcomponents:httpclient:4.5.13'
+    testImplementation 'org.aspectj:aspectjweaver:1.9.21'
+    implementation 'com.sun.mail:jakarta.mail:2.0.1'
+}
+
+test {
+    useJUnitPlatform()
+    systemProperty 'allure.results.directory', 'build/allure-results'
+}
+
+allure {
+    version = '2.24.0'
+    useJUnit5 {
+        version = '2.24.0'
+    }
+}
