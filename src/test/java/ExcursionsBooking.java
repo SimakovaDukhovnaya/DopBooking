@@ -28,7 +28,7 @@ public class ExcursionsBooking {
         options.addArguments("--headless=new");
         options.addArguments("--headless");
 
-        // маскировкаaaa
+        // маскировкаaaaаа
         options.addArguments("--disable-blink-features=AutomationControlled");
         options.addArguments("user-agent=Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) "
                 + "AppleWebKit/537.36 (KHTML, like Gecko) "
