@@ -56,4 +56,4 @@ pages:
       - public
   needs: ["allure-report"]
   only:
-    - test1
+    - testmain

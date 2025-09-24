@@ -10,8 +10,8 @@ public class BookingSummaryEmailTest {
     @Test
     void sendEmailSummary() {
         Map<String,String> env = System.getenv();
-        String username = env.getOrDefault("SMTP_USER", "pavel.yatmanov@fstravel.com");
-        String password = env.getOrDefault("SMTP_PASS", "pVdX$Z8eMifIWvDd");
+        String username = env.getOrDefault("SMTP_USER", "dopbooking@fstravel.com");
+        String password = env.getOrDefault("SMTP_PASS", "SJv?h7$EYRocOJR");
         String recipient = env.getOrDefault("SMTP_TO", "add.features@fstravel.com");
 
         EmailSummarySender sender = new EmailSummarySender(username, password, recipient);
