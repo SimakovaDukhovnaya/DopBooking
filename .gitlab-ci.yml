@@ -24,9 +24,9 @@ DopsBooking:
     paths:
       - build/allure-results
   rules:
-    - if: $CI_PIPELINE_SOURCE == "push"
-            - when: manual
-            allow_failure: false
+    - if: '$CI_PIPELINE_SOURCE == "push"'
+    - when: manual
+      allow_failure: false
 
 # -----------------------------
 # 2. Генерация Allure отчёта
