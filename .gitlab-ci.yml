@@ -19,11 +19,13 @@ DopsBooking:
     - ./gradlew test --tests "HotelServicesBooking" || true
     - ./gradlew test --tests "BookingSummarySender" || true
     - ./gradlew test --tests "BookingSummaryEmailTest" || true
+
   artifacts:
     when: always
     paths:
       - build/allure-results
   rules:
+    - if: '$CI_PIPELINE_SOURCE == "push"'
     - when: manual
       allow_failure: false
 
@@ -48,6 +50,7 @@ allure-report:
 # -----------------------------
 pages:
   stage: pages
+  image: alpine:latest   # образ с sh и стандартными утилитами
   script:
     - mkdir -p public
     - cp -r build/reports/allure-report/* public/
@@ -56,4 +59,4 @@ pages:
       - public
   needs: ["allure-report"]
   only:
-    - test1
+    - testmain
