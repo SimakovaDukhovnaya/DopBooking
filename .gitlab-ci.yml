@@ -10,7 +10,6 @@ DopsBooking:
   stage: test
   image: selenium/standalone-chrome:latest
   script:
-    # clean один раз перед первым тестом
     - ./gradlew clean test --tests "InitBookingTests" || true
     - ./gradlew test --tests "ExcursionsBooking" || true
   artifacts:
@@ -18,8 +17,8 @@ DopsBooking:
     paths:
       - build/allure-results
   rules:
-    - if: '$CI_PIPELINE_SOURCE == "push"'
     - when: manual
+    - if: '$CI_PIPELINE_SOURCE == "push"'
       allow_failure: false
 
 # -----------------------------
@@ -32,6 +31,7 @@ allure-report:
     - DopsBooking
   script:
     - allure generate build/allure-results --clean -o build/reports/allure-report
+    - ls -la build/reports/allure-report   # для проверки, что файлы реально создались
   artifacts:
     when: always
     paths:
@@ -43,10 +43,13 @@ allure-report:
 # -----------------------------
 pages:
   stage: pages
-  image: alpine:latest   # образ с sh и стандартными утилитами
+  image: frankescobar/allure-docker-service:latest
+  dependencies:
+    - allure-report
   script:
     - mkdir -p public
     - cp -r build/reports/allure-report/* public/
+    - ls -la public    # проверка, что файлы попали
   artifacts:
     paths:
       - public
