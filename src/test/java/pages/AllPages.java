@@ -390,6 +390,11 @@ $("div[.calendar__field-dates]").click();
         attachScreenshot("Выбор случайной даты в календаре");
     }
 
+    @Step("Переход на страницу оплаты выполнен")
+    public void oplata() {
+        $(byText("Оплатить")).click();
+    }
+
     public void chooseRandomResultCard3() {
         // Ждем, пока хотя бы одна карточка появится и будет видима
         ElementsCollection hotelServiceCards = $$("button.excursion-card__content-btn")
