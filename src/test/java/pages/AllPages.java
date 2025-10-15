@@ -219,11 +219,11 @@ public class AllPages {
     @Step("Поиск")
     public void searchHotelServices() {
         $$("div.v-departure__main").get(0).click();
-        $$("div.v-departure__body .v-departure__elem").findBy(Condition.text("Египет")).click();
+        $$("div.v-departure__body .v-departure__elem").findBy(Condition.text("Турция")).click();
         sleep(3000);
         $$("div.v-departure__main").get(1).click();
         $$("div.v-departure__body .v-departure__elem")
-                .findBy(Condition.text("Шарм-эль-Шейх"))
+                .findBy(Condition.text("Анталья"))
                 .shouldBe(visible)
                 .click();
         attachScreenshot("Поиск");
