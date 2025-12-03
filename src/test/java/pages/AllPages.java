@@ -239,7 +239,7 @@ public class AllPages {
         sleep(3000);
         $$("div.v-departure__main").get(1).click();
         $$("div.v-departure__body .v-departure__elem")
-                .findBy(Condition.text("Хургада"))
+                .findBy(Condition.text("Шарм-эль-Шейх"))
                 .shouldBe(visible)
                 .click();
         attachScreenshot("Поиск");
