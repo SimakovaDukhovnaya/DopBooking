@@ -30,9 +30,11 @@ public class AllPages {
     @Step("Авторизация в корзине")
     public void authInBag() {
         $("div.v-btn-yellow").shouldHave(Condition.text("Войти или зарегистрироваться")).click();
-        $("[type=email]").setValue("testfsJavaTest@yandex.ru"); // Вводим логин
-        $("[type=password]").setValue("Abonent13!");
-        $("[type=submit]").click();
+        $("input[name='LoginInput.Email']").shouldBe(Condition.visible, Condition.enabled)
+        .setValue("testfsJavaTest@yandex.ru");
+$("input[name='LoginInput.Password']").shouldBe(Condition.visible, Condition.enabled)
+        .setValue("Abonent13!").pressEnter();
+//$("button[type='submit']").shouldBe(Condition.visible, Condition.enabled).click();
 
         attachScreenshot("Авторизация в корзине");
     }
