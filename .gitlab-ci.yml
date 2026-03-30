@@ -10,7 +10,7 @@ DopsBooking:
   stage: test
   image: selenium/standalone-chrome:latest
   script:
-    # clean один раз перед первым тестом
+    # 1clean один раз перед первым тестом
     - ./gradlew test --tests "AirportServiceBooking" || true
     - ./gradlew test --tests "BookingSummarySender" || true
     - ./gradlew test --tests "BookingSummaryEmailTest" || true
