@@ -129,11 +129,20 @@ public class AirportServiceBooking {
         allPages.authInBag();
         System.out.println("Авторизация в корзине выполнена");
 
+        refresh();
+        sleep(2000);
+
 
         utils.StepLogger.setStep("Заполнение данных о туристах");
         allPages.addTorristInfo();
         System.out.println("Данные по туристам заполнены");
 
+        refresh();
+        sleep(2000);
+
+        utils.StepLogger.setStep("Заполнение данных о туристах");
+        allPages.addTorristInfo();
+        System.out.println("Данные по туристам заполнены");
 
         utils.StepLogger.setStep("Бронирование");
         allPages.booking();
