@@ -132,7 +132,7 @@ public class YachtBooking {
 
 
         utils.StepLogger.setStep("Заполнение данных о туристах");
-        allPages.addTorristInfo();
+        allPages.addTorristInfo2();
         System.out.println("Данные по туристам заполнены");
 
 

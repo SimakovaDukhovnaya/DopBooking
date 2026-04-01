@@ -125,7 +125,7 @@ allPages.closeBanner();
         allPages.authInBag();
         System.out.println("Авторизация в корзине выполнена");
 
-        allPages.addTorristInfo();
+        allPages.addTorristInfo2();
         System.out.println("Данные по туристам заполнены");
 
         allPages.booking();
