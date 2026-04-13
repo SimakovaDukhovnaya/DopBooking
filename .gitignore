@@ -1,8 +1,20 @@
-.gradle
+.gradle/
 build/
 !gradle/wrapper/gradle-wrapper.jar
 !**/src/main/**/build/
 !**/src/test/**/build/
+
+### Allure ###
+allure-results/
+allure-report/
+
+### AspectJ / JVM dumps ###
+ajcore.*.txt
+hs_err_pid*.log
+replay_pid*
+
+### Logs ###
+*.log
 
 ### IntelliJ IDEA ###
 .idea/modules.xml
@@ -38,5 +50,10 @@ bin/
 ### VS Code ###
 .vscode/
 
-### Mac OS ###
+### macOS ###
 .DS_Store
+
+### Windows ###
+Thumbs.db
+ehthumbs.db
+Desktop.ini
