@@ -31,7 +31,7 @@ public class AirportServiceBooking {
     public static void setup() {
         ChromeOptions options = new ChromeOptions();
 
-        // headless для разных версий Chrome
+//         headless для разных версий Chrome
         options.addArguments("--headless=new");
         options.addArguments("--headless");
 
@@ -49,6 +49,8 @@ public class AirportServiceBooking {
         Configuration.browserCapabilities = options;
         Configuration.pageLoadStrategy = "eager";
         Configuration.browserSize = "1920x1080";
+        
+
 
         //   Configuration.headless = false;
     }
@@ -105,6 +107,9 @@ public class AirportServiceBooking {
         allPages.closeBannerVarvara2();
         allPages.closeBanner();
 
+        utils.StepLogger.setStep("Авторизация выполнена");
+        allPages.authInBag2();
+        System.out.println("Авторизация выполнена");
 
 
 
@@ -124,21 +129,14 @@ public class AirportServiceBooking {
         sleep(1000);
         allPages.closeBanner();
 
-
-        utils.StepLogger.setStep("Авторизация в корзине");
-        allPages.authInBag();
-        System.out.println("Авторизация в корзине выполнена");
-
-        utils.StepLogger.setStep("Заполнение данных о туристах");
-        allPages.addTorristInfo();
-        System.out.println("Данные по туристам заполнены");
-
         refresh();
         sleep(2000);
 
-        utils.StepLogger.setStep("Заполнение данных о туристах"); 
-        allPages.addTorristInfo();
+        utils.StepLogger.setStep("Заполнение данных о туристах");
+        allPages.addTorristInfo2();
         System.out.println("Данные по туристам заполнены");
+
+        sleep(2000);
 
         utils.StepLogger.setStep("Бронирование");
         allPages.booking();
@@ -148,7 +146,5 @@ public class AirportServiceBooking {
     @Attachment(value = "{name}", type = "image/png")
     public byte[] attachScreenshot(String name) {
         return ((TakesScreenshot) getWebDriver()).getScreenshotAs(OutputType.BYTES);
-   }
+    }
 }
-
-

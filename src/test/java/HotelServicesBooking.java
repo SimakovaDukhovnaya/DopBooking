@@ -27,7 +27,7 @@ import static com.codeborne.selenide.WebDriverRunner.getWebDriver;
 @ExtendWith(utils.BookingTestWatcher.class)
 public class HotelServicesBooking {
 
-  @BeforeAll
+ @BeforeAll
     public static void setup() {
         ChromeOptions options = new ChromeOptions();
 
@@ -125,11 +125,15 @@ allPages.closeBanner();
         allPages.authInBag();
         System.out.println("Авторизация в корзине выполнена");
 
-        allPages.addTorristInfo();
+        allPages.addTorristInfo2();
         System.out.println("Данные по туристам заполнены");
 
         allPages.booking();
-        allPages.telegramSend("✅ Бронирование Услуги в Отели выполнено успешно, номер бронирования: ");
+
+
+
+        allPages.telegramSend("✅ Бронирование Услуг в Отели выполнено успешно, номер бронирования:");
+
     }
 
     @Attachment(value = "{name}", type = "image/png")

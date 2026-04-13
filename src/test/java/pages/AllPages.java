@@ -30,17 +30,51 @@ public class AllPages {
     @Step("Авторизация в корзине")
     public void authInBag() {
         $("div.v-btn-yellow").shouldHave(Condition.text("Войти или зарегистрироваться")).click();
-        $("[type=email]").setValue("testfsJavaTest@yandex.ru"); // Вводим логин
-        $("[type=password]").setValue("Abonent13!");
-        $("[type=submit]").click();
+        $("input[name='LoginInput.Email']").shouldBe(Condition.visible, Condition.enabled)
+        .setValue("testfsJavaTest@yandex.ru");
+$("input[name='LoginInput.Password']").shouldBe(Condition.visible, Condition.enabled)
+        .setValue("Abonent13!").pressEnter();
+//$("button[type='submit']").shouldBe(Condition.visible, Condition.enabled).click();
 
         attachScreenshot("Авторизация в корзине");
     }
+
+
+    @Step("Авторизация в корзине")
+    public void authInBag2() {
+        $("span.v-icon-user-14").click();
+        $("input[name='LoginInput.Email']").shouldBe(Condition.visible, Condition.enabled)
+                .setValue("testfsJavaTest@yandex.ru");
+        $("input[name='LoginInput.Password']").shouldBe(Condition.visible, Condition.enabled).setValue("Abonent13!");
+        sleep(2000);
+        $("input[name='LoginInput.Password']").shouldBe(Condition.visible, Condition.enabled).pressEnter();
+
+
+        attachScreenshot("Авторизация в корзине");
+    }
+
+
 
     @Step("Заполнение данных туриста")
     public void addTorristInfo() {
         $("input[id=place][name=place]").shouldBe(visible).setValue("на ОТМЕНУ Автотесты улица");
         sleep(1000);
+        $("#lastName").shouldBe(visible, Duration.ofSeconds(5)).setValue("АвтоИванов");
+        sleep(1000);
+        $("#firstName").shouldBe(visible, Duration.ofSeconds(5)).setValue("АвтоСергей");
+        sleep(1000);
+        $("#middleName").shouldBe(visible, Duration.ofSeconds(5)).setValue("АвтоИванович");
+        sleep(1000);
+        $("#lastName").shouldBe(visible, Duration.ofSeconds(5)).setValue("АвтоИванов");
+        $(byText("Номер документа")).parent().$("input").setValue("124416");
+        $(byText("Cерия документа")).parent().$("input").setValue("1234");
+
+        attachScreenshot("Заполнение данных туриста");
+    }
+
+
+    @Step("Заполнение данных туриста")
+    public void addTorristInfo2() {
         $("#lastName").shouldBe(visible, Duration.ofSeconds(5)).setValue("АвтоИванов");
         sleep(1000);
         $("#firstName").shouldBe(visible, Duration.ofSeconds(5)).setValue("АвтоСергей");
@@ -219,11 +253,11 @@ public class AllPages {
     @Step("Поиск")
     public void searchHotelServices() {
         $$("div.v-departure__main").get(0).click();
-        $$("div.v-departure__body .v-departure__elem").findBy(Condition.text("Турция")).click();
+        $$("div.v-departure__body .v-departure__elem").findBy(Condition.text("Египет")).click();
         sleep(3000);
         $$("div.v-departure__main").get(1).click();
         $$("div.v-departure__body .v-departure__elem")
-                .findBy(Condition.text("Анталья"))
+                .findBy(Condition.text("Шарм-эль-Шейх"))
                 .shouldBe(visible)
                 .click();
         attachScreenshot("Поиск");
@@ -390,6 +424,11 @@ $("div[.calendar__field-dates]").click();
         attachScreenshot("Выбор случайной даты в календаре");
     }
 
+    @Step("Переход на страницу оплаты выполнен")
+    public void oplata() {
+        $(byText("Оплатить")).click();
+    }
+
     public void chooseRandomResultCard3() {
         // Ждем, пока хотя бы одна карточка появится и будет видима
         ElementsCollection hotelServiceCards = $$("button.excursion-card__content-btn")
@@ -480,6 +519,3 @@ $("div[.calendar__field-dates]").click();
 
 
 }
-
-
-
