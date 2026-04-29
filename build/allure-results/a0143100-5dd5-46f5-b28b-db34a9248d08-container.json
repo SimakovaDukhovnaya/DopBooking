@@ -1,1 +1,0 @@
-{"uuid":"a0143100-5dd5-46f5-b28b-db34a9248d08","name":"HotelServicesBooking","children":["fb4c03c3-c8e0-4590-ba82-ab1384917a2c"],"befores":[{"name":"setup","status":"passed","stage":"finished","steps":[],"attachments":[],"parameters":[],"start":1757972132605,"stop":1757972132613}],"afters":[],"start":1757972132592,"stop":1757972180582}
