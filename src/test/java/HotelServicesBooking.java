@@ -53,10 +53,10 @@ public class HotelServicesBooking {
         //   Configuration.headless = false;
     }
 
-    @Test @Story("Бронирование Услуг в отели с авторизацией в корзине")
+    @Test @Story("Бронирование Услуг в отеле с авторизацией в корзине")
     @Owner("Pavel Yatmanov")
     @Severity(SeverityLevel.CRITICAL)
-    @DisplayName("Бронирование Услуг в отели с авторизацией в корзине")
+    @DisplayName("Бронирование Услуг в отеле с авторизацией в корзине")
     void bookingHotelServices() {
 
       /*  Configuration.browser = "chrome";
@@ -132,7 +132,7 @@ allPages.closeBanner();
 
 
 
-        allPages.telegramSend("✅ Бронирование Услуг в Отели выполнено успешно, номер бронирования:");
+        allPages.telegramSend("✅ Бронирование Услуг в Отеле выполнено успешно, номер бронирования:");
 
     }
 
