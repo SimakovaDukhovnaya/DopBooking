@@ -29,24 +29,24 @@ public class CertificatesBooking {
 
   @BeforeAll
     public static void setup() {
-        ChromeOptions options = new ChromeOptions();
-
-        // headless для разных версий Chrome
-        options.addArguments("--headless=new");
-
-        // маскировка от детекторов
-        options.addArguments("--disable-blink-features=AutomationControlled");
-        options.addArguments("user-agent=Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) "
-                + "AppleWebKit/537.36 (KHTML, like Gecko) "
-                + "Chrome/115.0.0.0 Safari/537.36");
-
-        // стабильность в CI
-        options.addArguments("--no-sandbox");
-        options.addArguments("--disable-dev-shm-usage");
-        options.addArguments("--window-size=1920,1080");
+//        ChromeOptions options = new ChromeOptions();
+//
+////        headless для разных версий Chrome
+//        options.addArguments("--headless=new");
+//
+//        // маскировка от детекторов
+//        options.addArguments("--disable-blink-features=AutomationControlled");
+//        options.addArguments("user-agent=Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) "
+//                + "AppleWebKit/537.36 (KHTML, like Gecko) "
+//                + "Chrome/115.0.0.0 Safari/537.36");
+//
+//        // стабильность в CI
+//        options.addArguments("--no-sandbox");
+//        options.addArguments("--disable-dev-shm-usage");
+//        options.addArguments("--window-size=1920,1080");
 
         Configuration.browser = "chrome";
-        Configuration.browserCapabilities = options;
+    //    Configuration.browserCapabilities = options;
 
         // Selenide настройки
         Configuration.pageLoadStrategy = "eager";
@@ -107,15 +107,14 @@ public class CertificatesBooking {
         System.out.println("Сумма сертификата выбрана");
 
         utils.StepLogger.setStep("Заполнение данных Отправителя/получателя");
-        $$("input#name.form__field").get(0).setValue("имяТуриста");
-        $$("input#name.form__field").get(1).setValue("фамилияТуриста");
+        $$("input#name.form__field").get(0).setValue("Иванов Иван Иванович");
+        $$("input#name.form__field").get(1).setValue("Петрова Анна Ивановна");
         $$("input.vti__input").get(0).setValue("7900123456");
         $$("input.vti__input").get(1).setValue("7900123456");
         $$("input.form__field#email").get(0).setValue("javaFsAutotest@fstravel.com");
         $$("input.form__field#email").get(1).setValue("javaFsAutotest@fstravel.com");
         $(byText("Добавить в корзину")).click();
         System.out.println("Данные Отправителя/Получателя заполнены");
-
 
 
         switchTo().window(1);

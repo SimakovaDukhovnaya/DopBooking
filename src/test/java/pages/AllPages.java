@@ -55,19 +55,20 @@ $("input[name='LoginInput.Password']").shouldBe(Condition.visible, Condition.ena
 
 
 
+
     @Step("Заполнение данных туриста")
     public void addTorristInfo() {
         $("input[id=place][name=place]").shouldBe(visible).setValue("на ОТМЕНУ Автотесты улица");
         sleep(1000);
-        $("#lastName").shouldBe(visible, Duration.ofSeconds(5)).setValue("АвтоИванов");
+        $("#lastName").shouldBe(visible, Duration.ofSeconds(5)).setValue("Петров");
         sleep(1000);
-        $("#firstName").shouldBe(visible, Duration.ofSeconds(5)).setValue("АвтоСергей");
+        $("#firstName").shouldBe(visible, Duration.ofSeconds(5)).setValue("Сергей");
         sleep(1000);
-        $("#middleName").shouldBe(visible, Duration.ofSeconds(5)).setValue("АвтоИванович");
+        $("#middleName").shouldBe(visible, Duration.ofSeconds(5)).setValue("Иванович");
         sleep(1000);
-        $("#lastName").shouldBe(visible, Duration.ofSeconds(5)).setValue("АвтоИванов");
+        $("#lastName").shouldBe(visible, Duration.ofSeconds(5)).setValue("Петров");
         $(byText("Номер документа")).parent().$("input").setValue("124416");
-        $(byText("Cерия документа")).parent().$("input").setValue("1234");
+        $(byText("Cерия документа")).parent().$("input").setValue("1566");
 
         attachScreenshot("Заполнение данных туриста");
     }
@@ -75,15 +76,15 @@ $("input[name='LoginInput.Password']").shouldBe(Condition.visible, Condition.ena
 
     @Step("Заполнение данных туриста")
     public void addTorristInfo2() {
-        $("#lastName").shouldBe(visible, Duration.ofSeconds(5)).setValue("АвтоИванов");
+        $("#lastName").shouldBe(visible, Duration.ofSeconds(5)).setValue("Петров");
         sleep(1000);
-        $("#firstName").shouldBe(visible, Duration.ofSeconds(5)).setValue("АвтоСергей");
+        $("#firstName").shouldBe(visible, Duration.ofSeconds(5)).setValue("Сергей");
         sleep(1000);
-        $("#middleName").shouldBe(visible, Duration.ofSeconds(5)).setValue("АвтоИванович");
+        $("#middleName").shouldBe(visible, Duration.ofSeconds(5)).setValue("Иванович");
         sleep(1000);
-        $("#lastName").shouldBe(visible, Duration.ofSeconds(5)).setValue("АвтоИванов");
+        $("#lastName").shouldBe(visible, Duration.ofSeconds(5)).setValue("Петров");
         $(byText("Номер документа")).parent().$("input").setValue("124416");
-        $(byText("Cерия документа")).parent().$("input").setValue("1234");
+        $(byText("Cерия документа")).parent().$("input").setValue("1566");
 
         attachScreenshot("Заполнение данных туриста");
     }
@@ -484,15 +485,15 @@ $("div[.calendar__field-dates]").click();
     }
     @Step("Заполнение данных туриста")
     public void addToristinfoCertificates() {
-        $("#lastName").shouldBe(Condition.visible, Duration.ofSeconds(5)).setValue("АвтоИванов");
+        $("#lastName").shouldBe(Condition.visible, Duration.ofSeconds(5)).setValue("Петров");
         sleep(1000);
-        $("#firstName").shouldBe(Condition.visible, Duration.ofSeconds(5)).setValue("АвтоСергей");
+        $("#firstName").shouldBe(Condition.visible, Duration.ofSeconds(5)).setValue("Сергей");
         sleep(1000);
-        $("#middleName").shouldBe(Condition.visible, Duration.ofSeconds(5)).setValue("АвтоИванович");
+        $("#middleName").shouldBe(Condition.visible, Duration.ofSeconds(5)).setValue("Иванович");
         sleep(1000);
-        $("#lastName").shouldBe(Condition.visible, Duration.ofSeconds(5)).setValue("АвтоИванов");
+        $("#lastName").shouldBe(Condition.visible, Duration.ofSeconds(5)).setValue("Петров");
         $(byText("Номер документа")).parent().$("input").setValue("124416");
-        $(byText("Cерия документа")).parent().$("input").setValue("1234");
+        $(byText("Cерия документа")).parent().$("input").setValue("1566");
         attachScreenshot("Заполнение данных туриста");
     }
 
