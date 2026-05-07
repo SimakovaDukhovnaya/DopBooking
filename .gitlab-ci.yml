@@ -3,6 +3,19 @@ stages:
   - report
   - pages
 
+variables:
+  # Храним Gradle cache внутри проекта, чтобы GitLab cache работал стабильно
+  GRADLE_USER_HOME: "$CI_PROJECT_DIR/.gradle"
+  # Увеличиваем таймауты на скачивание gradle wrapper (частая проблема в CI)
+  GRADLE_OPTS: "-Dorg.gradle.internal.http.connectionTimeout=600000 -Dorg.gradle.internal.http.socketTimeout=600000"
+
+cache:
+  key: "gradle-${CI_COMMIT_REF_SLUG}"
+  policy: pull-push
+  paths:
+    - .gradle/wrapper/
+    - .gradle/caches/
+
 # -----------------------------
 # 1. Запуск тестов вручную
 # -----------------------------
@@ -11,7 +24,7 @@ DopsBooking:
   image: selenium/standalone-chrome:latest
   script:
     # clean один раз перед первым тестом
-    - ./gradlew clean test --tests "InitBookingTests" || true
+    - ./gradlew --no-daemon clean test --tests "InitBookingTests" || true
     - ./gradlew test --tests "ExcursionsBooking" || true
     - ./gradlew test --tests "AirportServiceBooking" || true
     - ./gradlew test --tests "YachtBooking" || true
