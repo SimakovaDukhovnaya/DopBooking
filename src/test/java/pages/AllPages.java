@@ -18,6 +18,8 @@ import static com.codeborne.selenide.Selectors.byText;
 import static com.codeborne.selenide.Selenide.*;
 import static com.codeborne.selenide.WebDriverRunner.getWebDriver;
 
+import java.util.Arrays;
+import java.util.List;
 import java.util.Random;
 
 
@@ -29,14 +31,37 @@ public class AllPages {
 
     @Step("Авторизация в корзине")
     public void authInBag() {
-        $("div.v-btn-yellow").shouldHave(Condition.text("Войти или зарегистрироваться")).click();
-        $("input[name='LoginInput.Email']").shouldBe(Condition.visible, Condition.enabled)
-        .setValue("testfsJavaTest@yandex.ru");
-$("input[name='LoginInput.Password']").shouldBe(Condition.visible, Condition.enabled)
-        .setValue("Abonent13!").pressEnter();
-//$("button[type='submit']").shouldBe(Condition.visible, Condition.enabled).click();
-
+        openCartLoginDialog();
+        Duration wait = Duration.ofSeconds(12);
+        $("input[name='LoginInput.Email']").shouldBe(visible, wait).shouldBe(enabled, wait)
+                .setValue("testfsJavaTest@yandex.ru");
+        $("input[name='LoginInput.Password']").shouldBe(visible, wait).shouldBe(enabled, wait)
+                .setValue("Abonent13!");
+        sleep(2000);
+        $("input[name='LoginInput.Password']").shouldBe(visible, wait).shouldBe(enabled, wait).pressEnter();
         attachScreenshot("Авторизация в корзине");
+    }
+
+    /** Жёлтая кнопка без проверки текста (mobile-hide / mobile-show), затем текст и иконка. */
+    private void openCartLoginDialog() {
+        Duration w = Duration.ofSeconds(5);
+        List<Runnable> attempts = Arrays.asList(
+                () -> $("div.v-enter-button-block div.v-btn-yellow").shouldBe(visible, w).click(),
+                () -> $("div.v-btn-yellow").shouldBe(visible, w).click(),
+                () -> $(byText("Войти или зарегистрироваться")).shouldBe(visible, w).click(),
+                () -> $(byText("Вход или Регистрация")).shouldBe(visible, w).click(),
+                () -> $("span.v-icon-user-14").shouldBe(visible, w).click()
+        );
+        Throwable last = null;
+        for (Runnable attempt : attempts) {
+            try {
+                attempt.run();
+                return;
+            } catch (Throwable t) {
+                last = t;
+            }
+        }
+        throw new RuntimeException("Не найден элемент для открытия входа в корзине", last);
     }
 
 
@@ -52,9 +77,6 @@ $("input[name='LoginInput.Password']").shouldBe(Condition.visible, Condition.ena
 
         attachScreenshot("Авторизация в корзине");
     }
-
-
-
 
     @Step("Заполнение данных туриста")
     public void addTorristInfo() {
