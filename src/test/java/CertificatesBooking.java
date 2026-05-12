@@ -17,7 +17,9 @@ import static com.codeborne.selenide.Selenide.sleep;
 
 
 import java.time.Duration;
+import java.util.HashSet;
 import java.util.Random;
+import java.util.Set;
 
 import static com.codeborne.selenide.Selenide.*;
 
@@ -30,7 +32,6 @@ public class CertificatesBooking {
   @BeforeAll
     public static void setup() {
         ChromeOptions options = new ChromeOptions();
-
         // headless для разных версий Chrome
         options.addArguments("--headless=new");
 
@@ -45,6 +46,7 @@ public class CertificatesBooking {
         options.addArguments("--disable-dev-shm-usage");
         options.addArguments("--window-size=1920,1080");
 
+
         Configuration.browser = "chrome";
         Configuration.browserCapabilities = options;
 
@@ -56,6 +58,7 @@ public class CertificatesBooking {
 
 
     //   Configuration.headless = false;
+
 
 
     @Test
@@ -102,24 +105,25 @@ public class CertificatesBooking {
 
         utils.StepLogger.setStep("Выбор суммы сертификата");
         $(".v-icon-chevron-down-bold").shouldBe(Condition.visible, Duration.ofSeconds(10)).click();
-        sleep(7000);
+        $(byText("10 ₽")).shouldBe(Condition.visible, Duration.ofSeconds(5)).click();
+        sleep(2000);
         allPages.closingBanner();
         System.out.println("Сумма сертификата выбрана");
 
         utils.StepLogger.setStep("Заполнение данных Отправителя/получателя");
-        $$("input#name.form__field").get(0).setValue("имяТуриста");
-        $$("input#name.form__field").get(1).setValue("фамилияТуриста");
+        $$("input#name.form__field").get(0).setValue("Иванов Иван Иванович");
+        $$("input#name.form__field").get(1).setValue("Петрова Анна Ивановна");
         $$("input.vti__input").get(0).setValue("7900123456");
         $$("input.vti__input").get(1).setValue("7900123456");
         $$("input.form__field#email").get(0).setValue("javaFsAutotest@fstravel.com");
         $$("input.form__field#email").get(1).setValue("javaFsAutotest@fstravel.com");
+
+        Set<String> handlesBeforeCart = new HashSet<>(getWebDriver().getWindowHandles());
         $(byText("Добавить в корзину")).click();
         System.out.println("Данные Отправителя/Получателя заполнены");
 
-
-
-        switchTo().window(1);
-        System.out.println("Переход на новую вкладку выполнен");
+        switchToNewCartTab(handlesBeforeCart);
+        System.out.println("Корзина, новая вкладка: " + getWebDriver().getCurrentUrl());
         sleep(5000);
 
         utils.StepLogger.setStep("Авторизация в корзине");
@@ -159,8 +163,23 @@ public class CertificatesBooking {
     public byte[] attachScreenshot(String name) {
         return ((TakesScreenshot) getWebDriver()).getScreenshotAs(OutputType.BYTES);
     }
+
+    /** Корзина всегда в новой вкладке — ждём появление handle и переключаемся (не {@code window(1)}). */
+    private static void switchToNewCartTab(Set<String> handlesBeforeClick) {
+        long deadline = System.currentTimeMillis() + 30_000;
+        while (System.currentTimeMillis() < deadline) {
+            Set<String> now = getWebDriver().getWindowHandles();
+            if (now.size() > handlesBeforeClick.size()) {
+                for (String h : now) {
+                    if (!handlesBeforeClick.contains(h)) {
+                        getWebDriver().switchTo().window(h);
+                        return;
+                    }
+                }
+            }
+            sleep(300);
+        }
+        throw new AssertionError("Не открылась вкладка корзины: число вкладок не увеличилось за 30 с");
+    }
 }
-
-
-
 

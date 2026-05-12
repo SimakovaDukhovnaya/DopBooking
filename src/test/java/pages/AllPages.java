@@ -18,6 +18,8 @@ import static com.codeborne.selenide.Selectors.byText;
 import static com.codeborne.selenide.Selenide.*;
 import static com.codeborne.selenide.WebDriverRunner.getWebDriver;
 
+import java.util.Arrays;
+import java.util.List;
 import java.util.Random;
 
 
@@ -29,14 +31,37 @@ public class AllPages {
 
     @Step("Авторизация в корзине")
     public void authInBag() {
-        $("div.v-btn-yellow").shouldHave(Condition.text("Войти или зарегистрироваться")).click();
-        $("input[name='LoginInput.Email']").shouldBe(Condition.visible, Condition.enabled)
-        .setValue("testfsJavaTest@yandex.ru");
-$("input[name='LoginInput.Password']").shouldBe(Condition.visible, Condition.enabled)
-        .setValue("Abonent13!").pressEnter();
-//$("button[type='submit']").shouldBe(Condition.visible, Condition.enabled).click();
-
+        openCartLoginDialog();
+        Duration wait = Duration.ofSeconds(12);
+        $("input[name='LoginInput.Email']").shouldBe(visible, wait).shouldBe(enabled, wait)
+                .setValue("testfsJavaTest@yandex.ru");
+        $("input[name='LoginInput.Password']").shouldBe(visible, wait).shouldBe(enabled, wait)
+                .setValue("Abonent13!");
+        sleep(2000);
+        $("input[name='LoginInput.Password']").shouldBe(visible, wait).shouldBe(enabled, wait).pressEnter();
         attachScreenshot("Авторизация в корзине");
+    }
+
+    /** Жёлтая кнопка без проверки текста (mobile-hide / mobile-show), затем текст и иконка. */
+    private void openCartLoginDialog() {
+        Duration w = Duration.ofSeconds(5);
+        List<Runnable> attempts = Arrays.asList(
+                () -> $("div.v-enter-button-block div.v-btn-yellow").shouldBe(visible, w).click(),
+                () -> $("div.v-btn-yellow").shouldBe(visible, w).click(),
+                () -> $(byText("Войти или зарегистрироваться")).shouldBe(visible, w).click(),
+                () -> $(byText("Вход или Регистрация")).shouldBe(visible, w).click(),
+                () -> $("span.v-icon-user-14").shouldBe(visible, w).click()
+        );
+        Throwable last = null;
+        for (Runnable attempt : attempts) {
+            try {
+                attempt.run();
+                return;
+            } catch (Throwable t) {
+                last = t;
+            }
+        }
+        throw new RuntimeException("Не найден элемент для открытия входа в корзине", last);
     }
 
 
@@ -53,21 +78,19 @@ $("input[name='LoginInput.Password']").shouldBe(Condition.visible, Condition.ena
         attachScreenshot("Авторизация в корзине");
     }
 
-
-
     @Step("Заполнение данных туриста")
     public void addTorristInfo() {
         $("input[id=place][name=place]").shouldBe(visible).setValue("на ОТМЕНУ Автотесты улица");
         sleep(1000);
-        $("#lastName").shouldBe(visible, Duration.ofSeconds(5)).setValue("АвтоИванов");
+        $("#lastName").shouldBe(visible, Duration.ofSeconds(5)).setValue("Петров");
         sleep(1000);
-        $("#firstName").shouldBe(visible, Duration.ofSeconds(5)).setValue("АвтоСергей");
+        $("#firstName").shouldBe(visible, Duration.ofSeconds(5)).setValue("Сергей");
         sleep(1000);
-        $("#middleName").shouldBe(visible, Duration.ofSeconds(5)).setValue("АвтоИванович");
+        $("#middleName").shouldBe(visible, Duration.ofSeconds(5)).setValue("Иванович");
         sleep(1000);
-        $("#lastName").shouldBe(visible, Duration.ofSeconds(5)).setValue("АвтоИванов");
+        $("#lastName").shouldBe(visible, Duration.ofSeconds(5)).setValue("Петров");
         $(byText("Номер документа")).parent().$("input").setValue("124416");
-        $(byText("Cерия документа")).parent().$("input").setValue("1234");
+        $(byText("Cерия документа")).parent().$("input").setValue("1566");
 
         attachScreenshot("Заполнение данных туриста");
     }
@@ -75,15 +98,15 @@ $("input[name='LoginInput.Password']").shouldBe(Condition.visible, Condition.ena
 
     @Step("Заполнение данных туриста")
     public void addTorristInfo2() {
-        $("#lastName").shouldBe(visible, Duration.ofSeconds(5)).setValue("АвтоИванов");
+        $("#lastName").shouldBe(visible, Duration.ofSeconds(5)).setValue("Петров");
         sleep(1000);
-        $("#firstName").shouldBe(visible, Duration.ofSeconds(5)).setValue("АвтоСергей");
+        $("#firstName").shouldBe(visible, Duration.ofSeconds(5)).setValue("Сергей");
         sleep(1000);
-        $("#middleName").shouldBe(visible, Duration.ofSeconds(5)).setValue("АвтоИванович");
+        $("#middleName").shouldBe(visible, Duration.ofSeconds(5)).setValue("Иванович");
         sleep(1000);
-        $("#lastName").shouldBe(visible, Duration.ofSeconds(5)).setValue("АвтоИванов");
+        $("#lastName").shouldBe(visible, Duration.ofSeconds(5)).setValue("Петров");
         $(byText("Номер документа")).parent().$("input").setValue("124416");
-        $(byText("Cерия документа")).parent().$("input").setValue("1234");
+        $(byText("Cерия документа")).parent().$("input").setValue("1566");
 
         attachScreenshot("Заполнение данных туриста");
     }
@@ -484,15 +507,15 @@ $("div[.calendar__field-dates]").click();
     }
     @Step("Заполнение данных туриста")
     public void addToristinfoCertificates() {
-        $("#lastName").shouldBe(Condition.visible, Duration.ofSeconds(5)).setValue("АвтоИванов");
+        $("#lastName").shouldBe(Condition.visible, Duration.ofSeconds(5)).setValue("Петров");
         sleep(1000);
-        $("#firstName").shouldBe(Condition.visible, Duration.ofSeconds(5)).setValue("АвтоСергей");
+        $("#firstName").shouldBe(Condition.visible, Duration.ofSeconds(5)).setValue("Сергей");
         sleep(1000);
-        $("#middleName").shouldBe(Condition.visible, Duration.ofSeconds(5)).setValue("АвтоИванович");
+        $("#middleName").shouldBe(Condition.visible, Duration.ofSeconds(5)).setValue("Иванович");
         sleep(1000);
-        $("#lastName").shouldBe(Condition.visible, Duration.ofSeconds(5)).setValue("АвтоИванов");
+        $("#lastName").shouldBe(Condition.visible, Duration.ofSeconds(5)).setValue("Петров");
         $(byText("Номер документа")).parent().$("input").setValue("124416");
-        $(byText("Cерия документа")).parent().$("input").setValue("1234");
+        $(byText("Cерия документа")).parent().$("input").setValue("1566");
         attachScreenshot("Заполнение данных туриста");
     }
 
