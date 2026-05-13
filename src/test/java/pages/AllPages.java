@@ -574,8 +574,17 @@ $("div[.calendar__field-dates]").click();
         String bookingNumber = bookingText.replaceAll("\\D+", "");
         System.out.println("Номер бронирования: " + bookingNumber);
 
-        // Записываем в файл вместо отправки в телеграм
         utils.BookingAggregator.append(logicalTestName, bookingNumber);
+
+        String message = logicalTestName + bookingNumber;
+        try {
+            File screenshotFile = Screenshots.takeScreenShotAsFile();
+            byte[] screenshot = Files.readAllBytes(screenshotFile.toPath());
+            TelegramBotSender.sendMessageWithScreenshot(message, screenshot);
+        } catch (Exception e) {
+            e.printStackTrace();
+            TelegramBotSender.sendMessage(message);
+        }
     }
 
 
