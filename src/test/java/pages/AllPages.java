@@ -19,15 +19,150 @@ import static com.codeborne.selenide.Selenide.*;
 import static com.codeborne.selenide.WebDriverRunner.getWebDriver;
 
 import java.util.Arrays;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Random;
+import java.util.Set;
 
 
 
 
 public class AllPages {
 
+    /** Flocktory: разные варианты вёрстки и src. */
+    private static final String FLOCKTORY_IFRAME_CSS =
+            "iframe.flocktory-widget, iframe.flocktory-widget__iframe, iframe[id^='fl-'], iframe[src*='flocktory']";
+
     //Общие
+
+    /**
+     * Закрыть или убрать оверлеи Flocktory (подписка и т.д.), не перезагружая страницу.
+     * Сначала кнопки {@code [data-fl-close]} в основном документе и во фреймах, затем при необходимости удаление iframe из DOM.
+     */
+    @Step("Закрыть виджеты Flocktory")
+    public void dismissFlocktoryOverlays() {
+        switchTo().defaultContent();
+        for (int round = 0; round < 3; round++) {
+            tryClickFlocktoryCloseInDefaultDocument();
+            for (SelenideElement btn : $$("button[data-fl-close]")) {
+                if (!btn.isDisplayed()) {
+                    continue;
+                }
+                try {
+                    executeJavaScript("arguments[0].click();", btn);
+                } catch (Throwable ignored) {
+                }
+            }
+            // Не filterBy(visible): у iframe часто размер 0 в дереве, хотя контент виден
+            ElementsCollection frames = $$(FLOCKTORY_IFRAME_CSS);
+            for (SelenideElement frame : frames) {
+                try {
+                    if (!frame.exists()) {
+                        continue;
+                    }
+                    switchTo().frame(frame);
+                    if (tryCloseInsideFlocktoryFrame()) {
+                        // один клик на раунд на фрейм достаточно
+                    }
+                } catch (Throwable ignored) {
+                } finally {
+                    switchTo().defaultContent();
+                }
+            }
+            sleep(400);
+            if ($$(FLOCKTORY_IFRAME_CSS).isEmpty() && !isFlocktoryLoginScreenPresentInTopDocument()) {
+                return;
+            }
+        }
+        executeJavaScript(
+                "document.querySelectorAll(arguments[0]).forEach(function(e) { try { e.remove(); } catch (x) { e.style.display = 'none'; } });",
+                FLOCKTORY_IFRAME_CSS);
+        executeJavaScript(
+                "document.querySelectorAll('section.screen.screen--login button.close, section.screen--login button.close, "
+                        + "section.screen.screen--login, section.screen--login').forEach(function(e) { try { e.remove(); } catch (x) { e.style.display = 'none'; } });");
+        switchTo().defaultContent();
+    }
+
+    private static boolean isFlocktoryLoginScreenPresentInTopDocument() {
+        switchTo().defaultContent();
+        SelenideElement login = $("section.screen.screen--login, section.screen--login");
+        return login.exists() && login.isDisplayed();
+    }
+
+    /** Модалка с экрана login иногда рендерится в основном документе (не только во iframe). */
+    private void tryClickFlocktoryCloseInDefaultDocument() {
+        switchTo().defaultContent();
+        List<By> inDocument = Arrays.asList(
+                By.cssSelector("section.screen.screen--login button.close"),
+                By.cssSelector("section.screen--login button.close"),
+                By.cssSelector(".screen--login button.close"),
+                By.cssSelector("button[data-fl-close]")
+        );
+        for (By by : inDocument) {
+            SelenideElement el = $(by);
+            if (!el.exists()) {
+                continue;
+            }
+            try {
+                executeJavaScript("arguments[0].click();", el);
+                sleep(200);
+                return;
+            } catch (Throwable ignored) {
+            }
+        }
+    }
+
+    /**
+     * Кнопка закрытия в инспекторе: {@code section.screen.screen--login > button.close} (без title).
+     * Клик через JS и без жёсткого {@code isDisplayed}, т.к. во фрейме visibility бывает ложным.
+     */
+    private boolean tryCloseInsideFlocktoryFrame() {
+        List<String> cssPreferExact = Arrays.asList(
+                "section.screen.screen--login button.close",
+                "section.screen--login button.close",
+                ".screen--login button.close",
+                "button[data-fl-close]",
+                "button.close[title='Закрыть']",
+                "button.close",
+                ".modal__close",
+                "[data-fl-close]"
+        );
+        for (String css : cssPreferExact) {
+            for (SelenideElement el : $$(By.cssSelector(css))) {
+                if (!el.exists()) {
+                    continue;
+                }
+                try {
+                    executeJavaScript("arguments[0].click();", el);
+                    sleep(200);
+                    return true;
+                } catch (Throwable ignored) {
+                }
+            }
+        }
+        return false;
+    }
+
+    /**
+     * Переключение на вкладку, появившуюся после клика (корзина и т.п.).
+     * Не использовать {@code switchTo().window(1)} — порядок вкладок нестабилен.
+     */
+    public static void switchToNewCartTab(Set<String> handlesBeforeClick) {
+        long deadline = System.currentTimeMillis() + 30_000;
+        while (System.currentTimeMillis() < deadline) {
+            Set<String> now = getWebDriver().getWindowHandles();
+            if (now.size() > handlesBeforeClick.size()) {
+                for (String h : now) {
+                    if (!handlesBeforeClick.contains(h)) {
+                        getWebDriver().switchTo().window(h);
+                        return;
+                    }
+                }
+            }
+            sleep(300);
+        }
+        throw new AssertionError("Не открылась вкладка корзины: число вкладок не увеличилось за 30 с");
+    }
 
     @Step("Авторизация в корзине")
     public void authInBag() {
@@ -127,12 +262,10 @@ public class AllPages {
         while (System.currentTimeMillis() < endTime) {
             try {
                 // 1️⃣ Закрываем баннер внутри iframe Flocktory
-                SelenideElement flocktoryIframe = $("iframe.flocktory-widget__iframe");
+                SelenideElement flocktoryIframe = $(By.cssSelector(FLOCKTORY_IFRAME_CSS));
                 if (flocktoryIframe.exists()) {
                     switchTo().frame(flocktoryIframe);
-                    SelenideElement closeBtn = $("button.close[title='Закрыть']");
-                    if (closeBtn.exists() && closeBtn.isDisplayed()) {
-                        closeBtn.click();
+                    if (tryCloseInsideFlocktoryFrame()) {
                         anyBannerClosed = true;
                         System.out.println("Flocktory баннер закрыт");
                     }
@@ -148,7 +281,8 @@ public class AllPages {
                 }
 
                 // Если ничего больше нет — выходим из цикла
-                if (!flocktoryIframe.exists() && (!popBanner.exists() || !popBanner.isDisplayed())) {
+                if (!$(By.cssSelector(FLOCKTORY_IFRAME_CSS)).exists()
+                        && (!popBanner.exists() || !popBanner.isDisplayed())) {
                     break;
                 }
 
@@ -170,12 +304,10 @@ public class AllPages {
 
         // 1️⃣ Попытка закрыть Flocktory баннер внутри iframe
         try {
-            SelenideElement iframe = $("iframe.flocktory-widget__iframe");
+            SelenideElement iframe = $(By.cssSelector(FLOCKTORY_IFRAME_CSS));
             if (iframe.exists()) {
                 switchTo().frame(iframe);
-                SelenideElement closeBtn = $("button.close[title='Закрыть']");
-                if (closeBtn.exists() && closeBtn.isDisplayed()) {
-                    executeJavaScript("arguments[0].click();", closeBtn); // JS-клик на случай перекрытия
+                if (tryCloseInsideFlocktoryFrame()) {
                     System.out.println("Flocktory баннер закрыт");
                     anyBannerClosed = true;
                 }
@@ -358,12 +490,33 @@ $("div[.calendar__field-dates]").click();
     }
 
 
+    /**
+     * Flocktory / popmechanic часто всплывают уже на выдаче, с задержкой после появления карточек.
+     */
+    private void dismissBannersOnSearchListing() {
+        switchTo().defaultContent();
+        sleep(600);
+        dismissFlocktoryOverlays();
+        closeBannerIfPresent();
+        closingBanner();
+        closeBanner();
+        closeBannerVarvara();
+        closeBannerVarvara2();
+        closeBanner();
+        sleep(400);
+        dismissFlocktoryOverlays();
+    }
+
     public void chooseRandomResultCard() {
         ElementsCollection hotelServiceCards = $$("button.excursion-card__content-btn");
         hotelServiceCards.get(new Random().nextInt(hotelServiceCards.size())).click();
     }
     @Step("Выбор случайной карточки")
     public void chooseRandomResultCard2() {
+        switchTo().defaultContent();
+        $$("button.excursion-card__content-btn")
+                .shouldBe(CollectionCondition.sizeGreaterThan(0), Duration.ofSeconds(25));
+        dismissBannersOnSearchListing();
         ElementsCollection hotelServiceCards = $$("button.excursion-card__content-btn")
                 .shouldBe(CollectionCondition.sizeGreaterThan(0), Duration.ofSeconds(10));
 
@@ -398,14 +551,19 @@ $("div[.calendar__field-dates]").click();
         }
     }
 
-    @Step("Выбору случайной даты в календаре")
-    public void selectFirstAvailableDateFromCardCalendar() {
+    @Step("Выбор первой доступной даты в модалке карточки (без перехода в корзину)")
+    public void pickFirstAvailableDateInExcursionModal() {
         $("div[searchaffiliation=tourSearch]").click();
         $$("div.calendar-popup__cell-case")
-                .exclude(Condition.cssClass("calendar-popup__cell-gray")) // убрали серые
-                .first() // берём первый из оставшихся
+                .exclude(Condition.cssClass("calendar-popup__cell-gray"))
+                .first()
                 .click();
-        $("button[class=excursion-modal-main__buttons-btn]").click();
+    }
+
+    @Step("Выбору случайной даты в календаре")
+    public void selectFirstAvailableDateFromCardCalendar() {
+        pickFirstAvailableDateInExcursionModal();
+        addToBag();
     }
 
     public void telegramSend(String logicalTestName) {
@@ -423,7 +581,7 @@ $("div[.calendar__field-dates]").click();
 
     public void debugBanners() {
         System.out.println("=== Проверяем наличие баннеров ===");
-        System.out.println("Iframe flocktory: " + $(By.cssSelector("iframe.flocktory-widget__iframe")).exists());
+        System.out.println("Iframe flocktory: " + $(By.cssSelector(FLOCKTORY_IFRAME_CSS)).exists());
         System.out.println("Popmechanic: " + $$("div.popmechanic-close").size());
         System.out.println("Button.close: " + $$("button.close").size());
         System.out.println("div.close: " + $$("div.close").size());

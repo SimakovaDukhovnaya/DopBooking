@@ -12,9 +12,11 @@ import org.openqa.selenium.chrome.ChromeOptions;
 import pages.AllPages;
 //import pages.TelegramBotSender;
 
+import java.util.HashSet;
+import java.util.Set;
+
 import static com.codeborne.selenide.Selenide.*;
 
-import static com.codeborne.selenide.Selectors.byText;
 import static com.codeborne.selenide.WebDriverRunner.getWebDriver;
 
 @ExtendWith(utils.BookingTestWatcher.class)
@@ -71,21 +73,12 @@ public class ExcursionsBooking {
         AllPages allPages = new AllPages();
 
 
+        switchTo().defaultContent();
+        allPages.dismissFlocktoryOverlays();
         allPages.closingBanner();
         allPages.closeBanner();
-        allPages.closeBanner();
-        refresh();
-        sleep(7000);
-        System.out.println("Слип 7");
-        refresh();
-        System.out.println("рефреш");
-        sleep(7000);
-        System.out.println("Слип 7");
-        refresh();
-        System.out.println("Рефреш");
-        System.out.println("Слип 7");
-        sleep(500);
-
+        allPages.closeBannerIfPresent();
+        sleep(1500);
 
         utils.StepLogger.setStep("Выбор Страна/город");
         allPages.searchHotelServices();
@@ -100,9 +93,10 @@ public class ExcursionsBooking {
 
 
         sleep(1000);
+        allPages.dismissFlocktoryOverlays();
         allPages.closeBannerVarvara();
         allPages.closeBanner();
-        sleep(1000);
+        sleep(500);
         allPages.closeBannerVarvara2();
         allPages.closeBanner();
 
@@ -115,12 +109,14 @@ public class ExcursionsBooking {
         allPages.closeBanner();
 
         utils.StepLogger.setStep("Выбор даты из карточки");
-        allPages.selectFirstAvailableDateFromCardCalendar();
+        allPages.pickFirstAvailableDateInExcursionModal();
         System.out.println("Первая доступаня дата из карточки календаря выбрана");
         allPages.closeBanner();
 
-
-        switchTo().window(1);
+        Set<String> handlesBeforeCart = new HashSet<>(getWebDriver().getWindowHandles());
+        allPages.addToBag();
+        AllPages.switchToNewCartTab(handlesBeforeCart);
+        System.out.println("Корзина, вкладка: " + getWebDriver().getCurrentUrl());
         sleep(2000);
         allPages.closeBanner();
         sleep(1000);
