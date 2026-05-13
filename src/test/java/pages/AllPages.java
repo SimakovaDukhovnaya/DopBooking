@@ -7,8 +7,6 @@ import org.openqa.selenium.By;
 import org.openqa.selenium.OutputType;
 import org.openqa.selenium.TakesScreenshot;
 import com.codeborne.selenide.ElementsCollection;
-import java.io.File;
-import java.nio.file.Files;
 import java.time.Duration;
 import com.codeborne.selenide.Condition;
 
@@ -566,6 +564,7 @@ $("div[.calendar__field-dates]").click();
         addToBag();
     }
 
+    /** Строка в {@code build/booking-summary/summary.txt}; одна сводка в Telegram — тест {@code BookingSummarySender}. */
     public void telegramSend(String logicalTestName) {
         String bookingText = $("h4.bookingPay__header-text")
                 .shouldBe(Condition.exist, Duration.ofSeconds(20))
@@ -574,17 +573,8 @@ $("div[.calendar__field-dates]").click();
         String bookingNumber = bookingText.replaceAll("\\D+", "");
         System.out.println("Номер бронирования: " + bookingNumber);
 
+        // в общий summary.txt; в Telegram уходит одним сообщением из tests.BookingSummarySender
         utils.BookingAggregator.append(logicalTestName, bookingNumber);
-
-        String message = logicalTestName + bookingNumber;
-        try {
-            File screenshotFile = Screenshots.takeScreenShotAsFile();
-            byte[] screenshot = Files.readAllBytes(screenshotFile.toPath());
-            TelegramBotSender.sendMessageWithScreenshot(message, screenshot);
-        } catch (Exception e) {
-            e.printStackTrace();
-            TelegramBotSender.sendMessage(message);
-        }
     }
 
 
@@ -644,33 +634,9 @@ $("div[.calendar__field-dates]").click();
     }
 
 
-    //Сертификаты
-
+    //Сертификаты — результат в общую сводку 
     public void telegramSendCertificates() {
-        String bookingText = $("h4.bookingPay__header-text")
-                .shouldBe(Condition.exist, Duration.ofSeconds(20))
-                .shouldBe(Condition.visible, Duration.ofSeconds(10))
-                .getText();
-        String bookingNumber = bookingText.replaceAll("\\D+", "");
-        System.out.println("Номер бронирования: " + bookingNumber);
-
-        String message = """
-Бронирование Сертификата выполнено успешно!
-1. Переход на страницу сертификатов выполнен
-2. Данные отправителя/получателя заполнены
-3. Сертификат добавлен в корзину
-4. Авторизация в корзине выполнена
-5. Данные по туристу заполнены
-6. Номер бронирования: %s
-""".formatted(bookingNumber);
-
-        try {
-            File screenshotFile = Screenshots.takeScreenShotAsFile();
-            byte[] screenshot = Files.readAllBytes(screenshotFile.toPath());
-            TelegramBotSender.sendMessageWithScreenshot(message, screenshot);
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
+        telegramSend("✅ Бронирование Сертификата выполнено успешно, номер бронирования: ");
     }
     @Step("Заполнение данных туриста")
     public void addToristinfoCertificates() {
