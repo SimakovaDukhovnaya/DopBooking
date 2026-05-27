@@ -381,7 +381,10 @@ public class AllPages {
 
     public void closingBanner() {
         if ($$("div.popmechanic-close").size() > 0) {
-            $("div.popmechanic-close").click();
+            SelenideElement el = $("div.popmechanic-close");
+            if (el.exists()) {
+                executeJavaScript("arguments[0].click();", el);
+            }
             System.out.println("Баннер закрыт");
         }
     }
@@ -528,13 +531,13 @@ $("div[.calendar__field-dates]").click();
     public void closeBannerVarvara() {
         ElementsCollection banners = $$("button[data-fl-close]");
         if (!banners.isEmpty() && banners.first().is(visible)) {
-            banners.first().click();
+            executeJavaScript("arguments[0].click();", banners.first());
         }
     }
 
     public void closeBannerVarvara2() {
         if ($$("button[data-fl-close]").size() > 0) {
-            $("button[data-fl-close]").click();
+            executeJavaScript("arguments[0].click();", $("button[data-fl-close]"));
             System.out.println("Баннер закрыт");
         } else {
             System.out.println("Баннер не появился");
@@ -544,7 +547,10 @@ $("div[.calendar__field-dates]").click();
 
     public void closeBanner() {
         if ($$("div.popmechanic-close").size() > 0) {
-            $("div.popmechanic-close").click();
+            SelenideElement el = $("div.popmechanic-close");
+            if (el.exists()) {
+                executeJavaScript("arguments[0].click();", el);
+            }
             System.out.println("Баннер закрыт");
         }
     }

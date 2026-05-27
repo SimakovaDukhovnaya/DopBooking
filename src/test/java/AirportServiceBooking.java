@@ -67,12 +67,9 @@ public class AirportServiceBooking {
         System.out.println("Поиск выполнен");
 
         sleep(1000);
+        switchTo().defaultContent();
         allPages.dismissFlocktoryOverlays();
-        allPages.closeBannerVarvara();
-        allPages.closeBanner();
-        sleep(500);
-        allPages.closeBannerVarvara2();
-        allPages.closeBanner();
+        allPages.closeBannerIfPresent();
 
         utils.StepLogger.setStep("Открытие карточки из выдачи");
         allPages.chooseRandomResultCard2();
