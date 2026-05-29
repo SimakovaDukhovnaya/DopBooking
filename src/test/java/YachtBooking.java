@@ -1,7 +1,4 @@
 import com.codeborne.selenide.*;
-import com.codeborne.selenide.logevents.SelenideLogger;
-import io.qameta.allure.*;
-import io.qameta.allure.selenide.AllureSelenide;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
@@ -10,48 +7,35 @@ import org.openqa.selenium.OutputType;
 import org.openqa.selenium.TakesScreenshot;
 import org.openqa.selenium.chrome.ChromeOptions;
 import pages.AllPages;
-//import pages.TelegramBotSender;
+import io.qameta.allure.*;
+
+import java.util.HashSet;
+import java.util.Set;
 
 import static com.codeborne.selenide.Selenide.*;
-
-import static com.codeborne.selenide.Selectors.byText;
 import static com.codeborne.selenide.WebDriverRunner.getWebDriver;
-
 
 @ExtendWith(utils.BookingTestWatcher.class)
 public class YachtBooking {
 
-     @BeforeAll
-      public static void setup() {
-          ChromeOptions options = new ChromeOptions();
+    @BeforeAll
+    public static void setup() {
+        ChromeOptions options = new ChromeOptions();
 
-          // headless для разных версий Chrome
-          options.addArguments("--headless=new");
-          options.addArguments("--headless");
+        options.addArguments("--headless=new");
+        options.addArguments("--headless");
+        options.addArguments("--disable-blink-features=AutomationControlled");
+        options.addArguments("user-agent=Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) "
+                + "AppleWebKit/537.36 (KHTML, like Gecko) "
+                + "Chrome/115.0.0.0 Safari/537.36");
+        options.addArguments("--no-sandbox");
+        options.addArguments("--disable-dev-shm-usage");
 
-          // маскировка
-          options.addArguments("--disable-blink-features=AutomationControlled");
-          options.addArguments("user-agent=Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) "
-                  + "AppleWebKit/537.36 (KHTML, like Gecko) "
-                  + "Chrome/115.0.0.0 Safari/537.36");
-
-          // стабильность в CI
-          options.addArguments("--no-sandbox");
-          options.addArguments("--disable-dev-shm-usage");
-
-          Configuration.browser = "chrome";
-          Configuration.browserCapabilities = options;
-          Configuration.pageLoadStrategy = "eager";
-          Configuration.browserSize = "1920x1080";
-
-          // автоматические вложения в Allure при падениях
-      //    SelenideLogger.addListener("AllureSelenide",
-        //          new AllureSelenide()
-          //                .screenshots(true)
-            //              .savePageSource(true));
-
-          //   Configuration.headless = false;
-      }
+        Configuration.browser = "chrome";
+        Configuration.browserCapabilities = options;
+        Configuration.pageLoadStrategy = "eager";
+        Configuration.browserSize = "1920x1080";
+    }
 
     @Test
     @Story("Бронирование яхт с авторизацией в корзине")
@@ -60,31 +44,16 @@ public class YachtBooking {
     @DisplayName("Бронирование яхт с авторизацией в корзине")
     void yachtooking() {
 
-        Configuration.browser = "chrome";
-        Configuration.pageLoadStrategy = "eager";
-        Configuration.browserSize = "1920x1080";
-        Configuration.holdBrowserOpen = true;
-
         utils.StepLogger.setStep("Открытие страницы");
         Selenide.open("https://fstravel.com/searchyachtrent");
         AllPages allPages = new AllPages();
 
-
+        switchTo().defaultContent();
+        allPages.dismissFlocktoryOverlays();
         allPages.closingBanner();
         allPages.closeBanner();
-        allPages.closeBanner();
-        refresh();
-        sleep(7000);
-        System.out.println("Слип 7");
-        refresh();
-        System.out.println("рефреш");
-        sleep(7000);
-        System.out.println("Слип 7");
-        refresh();
-        System.out.println("Рефреш");
-        System.out.println("Слип 7");
-        sleep(500);
-
+        allPages.closeBannerIfPresent();
+        sleep(1500);
 
         utils.StepLogger.setStep("Выбор Страна/город");
         allPages.searchYachtServices();
@@ -93,34 +62,27 @@ public class YachtBooking {
         utils.StepLogger.setStep("Выбор дат в календаре");
         allPages.selectRandomDateFromCalendarYacht();
 
-
-
         utils.StepLogger.setStep("Выполнение поиска");
         $("button.v-search-button").click();
         System.out.println("Поиск выполнен");
 
-
-
-
-        sleep(1000);
-        allPages.closeBannerVarvara();
-        allPages.closeBanner();
-        sleep(1000);
-        allPages.closeBannerVarvara2();
-        allPages.closeBanner();
-
+        sleep(3000);
+        switchTo().defaultContent();
+        allPages.dismissFlocktoryOverlays();
+        allPages.closeBannerIfPresent();
 
         utils.StepLogger.setStep("Открытие карточки из выдачи");
         allPages.chooseRandomResultCard2();
         System.out.println("Случайная карточка из выдачи раскрыта");
 
-
         utils.StepLogger.setStep("Выбор даты из карточки");
-        allPages.selectFirstAvailableDateFromCardCalendar();
+        allPages.pickFirstAvailableDateInExcursionModal();
         System.out.println("Первая доступаня дата из карточки календаря выбрана");
+        allPages.closeBanner();
 
-
-        switchTo().window(1);
+        Set<String> handlesBeforeCart = new HashSet<>(getWebDriver().getWindowHandles());
+        allPages.addToBag();
+        AllPages.switchToNewCartTab(handlesBeforeCart);
         sleep(2000);
         allPages.closeBanner();
         sleep(1000);
@@ -130,19 +92,17 @@ public class YachtBooking {
         allPages.authInBag();
         System.out.println("Авторизация в корзине выполнена");
 
-
         utils.StepLogger.setStep("Заполнение данных о туристах");
         allPages.addTorristInfo2();
         System.out.println("Данные по туристам заполнены");
 
-
         utils.StepLogger.setStep("Бронирование");
         allPages.booking();
-            allPages.telegramSend("✅ Бронирование Яхт выполнено успешно, номер бронирования: ");
+        allPages.telegramSend("✅ Бронирование Яхт выполнено успешно, номер бронирования: ");
     }
 
-     @Attachment(value = "{name}", type = "image/png")
-     public byte[] attachScreenshot(String name) {
-       return ((TakesScreenshot) getWebDriver()).getScreenshotAs(OutputType.BYTES);
-     }
+    @Attachment(value = "{name}", type = "image/png")
+    public byte[] attachScreenshot(String name) {
+        return ((TakesScreenshot) getWebDriver()).getScreenshotAs(OutputType.BYTES);
+    }
 }

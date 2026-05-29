@@ -477,8 +477,10 @@ public class AllPages {
                 .$(".calendar__field-button")
                 .shouldBe(visible, Duration.ofSeconds(10)).click();
         System.out.println("Календарь открыт");
-        $$("span.calendar-popup__text").findBy(Condition.text("31")).click();
-
+        $("[class=calendar-popup__arrow-right]").click();
+        ElementsCollection dates = $$("div.calendar-popup span.calendar-popup__text");
+        dates.get(new Random().nextInt(dates.size())).click();
+        attachScreenshot("Выбор случайных дат в календаре");
     }
 
 
@@ -512,13 +514,16 @@ $("div[.calendar__field-dates]").click();
         ElementsCollection hotelServiceCards = $$("button.excursion-card__content-btn");
         hotelServiceCards.get(new Random().nextInt(hotelServiceCards.size())).click();
     }
+    private static final String LISTING_CARD_BTN =
+            "button.excursion-card__content-btn, div.excursion-card__content button";
+
     @Step("Выбор случайной карточки")
     public void chooseRandomResultCard2() {
         switchTo().defaultContent();
-        $$("button.excursion-card__content-btn")
+        $$(LISTING_CARD_BTN)
                 .shouldBe(CollectionCondition.sizeGreaterThan(0), Duration.ofSeconds(25));
         dismissBannersOnSearchListing();
-        ElementsCollection hotelServiceCards = $$("button.excursion-card__content-btn")
+        ElementsCollection hotelServiceCards = $$(LISTING_CARD_BTN)
                 .shouldBe(CollectionCondition.sizeGreaterThan(0), Duration.ofSeconds(10));
 
         int randomIndex = new Random().nextInt(hotelServiceCards.size());
